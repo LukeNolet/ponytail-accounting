@@ -45,7 +45,7 @@ Not sure which one to pick? **If you normally use Claude or ChatGPT in a browser
 | Who you are | Best path | Time |
 |---|---|---|
 | **I use Claude.ai, Claude Desktop, ChatGPT, Gemini, or Copilot** *(no terminal!)* | [Option 1: 60-Second Copy-Paste](#option-1-60-second-copy-paste-zero-terminal) | 1 min |
-| **I want a double-click or 1-line installer on Windows or Mac** | [Option 2: Automatic Installer (Windows & Mac)](#option-2-automatic-installer-windows--mac) | 2 min |
+| **I want a double-click or 1-line installer on Windows or Mac** | [Option 2: Automatic Installer (Windows and Mac)](#option-2-automatic-installer-windows-and-mac) | 2 min |
 | **I use Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, etc.** | [Option 3: Direct AI Plugin Install](#option-3-direct-ai-plugin-install) | 1 min |
 
 Full click-by-click guide (with screenshots-in-words and troubleshooting): **[INSTALL.md](INSTALL.md)**.
@@ -69,7 +69,7 @@ Jump straight to **[1-Minute Test: How to Know It Worked](#1-minute-test-how-to-
 
 ---
 
-### Option 2: Automatic Installer (Windows & Mac)
+### Option 2: Automatic Installer (Windows and Mac)
 
 Zero technical setup — works even if you do **not** have Git or Node.js installed. It gives you a simple numbered menu to either copy the customized prompt to your clipboard or install skills/rules automatically into Claude Code, Codex, Cursor, Copilot, Gemini, Antigravity, or a client folder.
 

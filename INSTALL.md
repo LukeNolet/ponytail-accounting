@@ -9,7 +9,7 @@
 ## Quick Picker: Which section should I read?
 
 - **I use Claude.ai, Claude Desktop, ChatGPT, Google Gemini, or Microsoft Copilot** → jump to **[Part 1: Zero-Terminal Setup](#part-1-zero-terminal-setup-claude-desktop-claudeai-chatgpt-gemini-copilot)** *(takes 60 seconds!)*
-- **I want an automatic installer on Windows or Mac** → jump to **[Part 2: Double-Click or 1-Line Installer](#part-2-double-click-or-1-line-installer-windows--mac)**
+- **I want an automatic installer on Windows or Mac** → jump to **[Part 2: Double-Click or 1-Line Installer](#part-2-double-click-or-1-line-installer-windows-and-mac)**
 - **I use Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, OpenCode, Antigravity, Windsurf, Cline, etc.** → jump to **[Part 3: Direct Install by AI Tool](#part-3-direct-install-by-ai-tool)**
 
 ---
@@ -67,7 +67,7 @@ You do **not** need Git, Node.js, PowerShell, or Terminal for this.
 
 ---
 
-## Part 2: Double-Click or 1-Line Installer (Windows & Mac)
+## Part 2: Double-Click or 1-Line Installer (Windows and Mac)
 
 Works **without** Git or Node.js. Gives you a friendly numbered menu that can:
 - Copy a customized prompt (with your province & business type pre-filled!) straight to your clipboard, **or**
