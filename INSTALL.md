@@ -53,7 +53,7 @@ You do **not** need Git, Node.js, PowerShell, or Terminal for this.
 **Free ChatGPT plan (Custom Instructions):**
 1. Click your profile picture in the bottom-left (or top-right) corner.
 2. Click **Customize ChatGPT**.
-3. Paste the prompt into **"How would you like ChatGPT to respond?"** (if it tells you there is a character limit, paste the shorter [`AGENTS.md`](AGENTS.md) file instead — it fits cleanly!).
+3. Paste the prompt into **"How would you like ChatGPT to respond?"** (if it shows a 1,500-character limit, scroll down in [`COPY-PASTE-PROMPT.md`](COPY-PASTE-PROMPT.md#compact-version-under-1500-characters-for-chatgpt-free) and copy the **Compact Version** box — it is guaranteed under 1,500 characters!).
 4. Make sure **"Enable for new chats"** is switched ON and click **Save**.
 
 #### Google Gemini (Gems)

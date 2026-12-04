@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import os
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 DEFAULT_MODE = "full"
 RUNTIME_MODES = {"off", "lite", "full", "ultra"}
@@ -65,7 +66,7 @@ def _read_config() -> dict[str, Any]:
     try:
         data = json.loads((_config_dir() / "config.json").read_text(encoding="utf-8-sig"))
         return data if isinstance(data, dict) else {}
-    except Exception:
+    except (OSError, ValueError, TypeError):
         return {}
 
 
@@ -177,7 +178,7 @@ def _slash_access_denied(event: Any, gateway: Any, command: str) -> bool:
         return False
     try:
         return checker(source, command) is not None
-    except Exception:
+    except Exception:  # noqa: BLE001 - fail closed if external Hermes gateway checker raises
         return True
 
 
@@ -217,7 +218,7 @@ def _make_skill_command_handler(ctx: Any, command: str) -> Callable[[str], str]:
         injected = False
         try:
             injected = bool(ctx.inject_message(prompt))
-        except Exception:
+        except Exception:  # noqa: BLE001 - fall back to returning prompt if host inject_message fails
             injected = False
         if injected:
             return f"Queued `{command}` for the agent."

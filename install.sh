@@ -50,7 +50,7 @@ else
   echo "Downloading Ponytail Accounting (Canada) to $INSTALL_CACHE ..."
   mkdir -p "$INSTALL_CACHE"
   TMP_DIR="$(mktemp -d)"
-  trap 'rm -rf "$TMP_DIR"' EXIT
+  trap 'rm -rf "${TMP_DIR:-}"' EXIT
   if command -v curl >/dev/null 2>&1; then
     curl -fsSL "$ARCHIVE_URL" -o "$TMP_DIR/repo.tar.gz"
     tar -xzf "$TMP_DIR/repo.tar.gz" -C "$TMP_DIR"

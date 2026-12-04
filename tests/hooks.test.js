@@ -183,3 +183,63 @@ test('Statusline script outputs [PONYTAIL-CA] badge when active', () => {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('Multi-word Canadian province names and compaction persistence work cleanly', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pt-ca-'));
+  try {
+    const env = mkEnv(tmp);
+    runHook(ACTIVATE, '{}', env);
+
+    const nsRes = runHook(TRACKER, JSON.stringify({ prompt: '/ponytail-ca province Nova Scotia' }), env);
+    assert.match(nsRes.stdout, /NS \(Nova Scotia \(14% HST/);
+
+    const nlRes = runHook(TRACKER, JSON.stringify({ prompt: '/ponytail-ca province Newfoundland and Labrador' }), env);
+    assert.match(nlRes.stdout, /NL \(Newfoundland and Labrador/);
+
+    runHook(TRACKER, JSON.stringify({ prompt: '/ponytail-ca lite' }), env);
+    // Compaction re-runs SessionStart and must preserve live level (lite) instead of resetting to full
+    const compactRes = runHook(ACTIVATE, JSON.stringify({ source: 'compact' }), env);
+    assert.match(compactRes.stdout, /level: lite/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('Codex, Copilot, Cursor, and Qoder receive host-shaped JSON hook outputs', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pt-ca-hosts-'));
+  try {
+    const codexData = path.join(tmp, 'codex-data');
+    const codexRes = runHook(ACTIVATE, '{}', mkEnv(tmp, { PLUGIN_DATA: codexData }));
+    const codexJson = JSON.parse(codexRes.stdout);
+    assert.equal(codexJson.hookSpecificOutput.hookEventName, 'SessionStart');
+    assert.match(codexJson.hookSpecificOutput.additionalContext, /PONYTAIL-CA ACCOUNTING MODE ACTIVE/);
+
+    const copilotData = path.join(tmp, 'copilot-data');
+    const copilotRes = runHook(ACTIVATE, '{}', mkEnv(tmp, { COPILOT_PLUGIN_DATA: copilotData }));
+    const copilotJson = JSON.parse(copilotRes.stdout);
+    assert.match(copilotJson.additionalContext, /PONYTAIL-CA ACCOUNTING MODE ACTIVE/);
+
+    const cursorRes = runHook(ACTIVATE, '{}', mkEnv(tmp, { CURSOR_VERSION: '3.20.17', CURSOR_PROJECT_DIR: tmp }));
+    const cursorJson = JSON.parse(cursorRes.stdout);
+    assert.match(cursorJson.additional_context, /PONYTAIL-CA ACCOUNTING MODE ACTIVE/);
+
+    // Cursor workspace with .cursor/rules/ponytail-ca.mdc defers with notice instead of double-injecting
+    fs.mkdirSync(path.join(tmp, '.cursor', 'rules'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, '.cursor', 'rules', 'ponytail-ca.mdc'), '# rule\n');
+    const cursorNoticeRes = runHook(ACTIVATE, '{}', mkEnv(tmp, { CURSOR_VERSION: '3.20.17', CURSOR_PROJECT_DIR: tmp }));
+    const cursorNoticeJson = JSON.parse(cursorNoticeRes.stdout);
+    assert.match(cursorNoticeJson.additional_context, /always-on Cursor rule/);
+
+    const qoderRes = runHook(
+      TRACKER,
+      JSON.stringify({ prompt: 'Calculate BC GST and PST' }),
+      mkEnv(tmp, { QODER_SESSION_ID: 'q1', QODER_CONFIG_DIR: path.join(tmp, '.qoder') }),
+    );
+    const qoderJson = JSON.parse(qoderRes.stdout);
+    assert.equal(qoderJson.hookSpecificOutput.hookEventName, 'UserPromptSubmit');
+    assert.match(qoderJson.hookSpecificOutput.additionalContext, /PONYTAIL-CA ACCOUNTING MODE ACTIVE/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+

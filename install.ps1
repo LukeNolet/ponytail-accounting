@@ -16,6 +16,11 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+} catch {
+    # PowerShell 7+ manages TLS automatically
+}
 
 $RepoSlug = "LukeNolet/ponytail-accounting"
 $ZipUrl = "https://github.com/$RepoSlug/archive/refs/heads/main.zip"

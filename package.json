@@ -52,7 +52,8 @@
   "scripts": {
     "check:rules": "node scripts/check-rule-copies.js",
     "check:versions": "node scripts/check-versions.js",
-    "test": "node scripts/check-rule-copies.js && node scripts/check-versions.js && node --test tests/*.test.js"
+    "check:repo": "node scripts/check-repo.js",
+    "test": "node scripts/check-rule-copies.js && node scripts/check-versions.js && node scripts/check-repo.js && node --test tests/*.test.js"
   },
   "pi": {
     "extensions": [
