@@ -1,17 +1,17 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "ponytail",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+  "name": "ponytail-accounting",
+  "description": "Senior Canadian CPA & bookkeeper mode for AI agents — CRA-ready, balanced to the cent, zero US tax bleed.",
   "owner": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "LukeNolet",
+    "url": "https://github.com/LukeNolet"
   },
   "plugins": [
     {
-      "name": "ponytail",
-      "description": "Forces the laziest solution that works. YAGNI, stdlib first, one line over fifty.",
+      "name": "ponytail-accounting",
+      "description": "Canadian accounting & bookkeeping mode: GST/HST/PST/QST, CPP/CPP2/EI/QPP/QPIP, T1/T2, ASPE/IFRS, CRA audit checks.",
       "source": "./",
-      "category": "productivity"
+      "category": "finance"
     }
   ]
 }

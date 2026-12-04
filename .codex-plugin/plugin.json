@@ -1,31 +1,40 @@
 {
-  "name": "ponytail",
-  "version": "5.3.3",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "name": "ponytail-accounting",
+  "version": "1.0.0",
+  "description": "Senior Canadian CPA & bookkeeper mode. Balanced entries to the cent, CRA and Revenu Québec compliance (GST/HST/PST/QST, payroll, T1/T2), zero US tax bleed.",
   "author": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "LukeNolet",
+    "url": "https://github.com/LukeNolet"
   },
-  "homepage": "https://github.com/DietrichGebert/ponytail",
-  "repository": "https://github.com/DietrichGebert/ponytail",
+  "homepage": "https://github.com/LukeNolet/ponytail-accounting",
+  "repository": "https://github.com/LukeNolet/ponytail-accounting",
   "license": "MIT",
-  "keywords": ["yagni", "minimalism", "code-review", "productivity"],
+  "keywords": [
+    "canadian-accounting",
+    "cra",
+    "gst-hst",
+    "bookkeeping",
+    "cpa"
+  ],
   "skills": "./skills/",
   "hooks": "./hooks/claude-codex-hooks.json",
   "interface": {
-    "displayName": "Ponytail",
-    "shortDescription": "Lazy senior developer mode",
-    "longDescription": "Prefer YAGNI, the standard library, native platform features, and the smallest correct implementation.",
-    "developerName": "Dietrich Gebert",
-    "category": "Productivity",
-    "capabilities": ["Instructions", "Lifecycle hooks"],
-    "websiteURL": "https://github.com/DietrichGebert/ponytail",
-    "defaultPrompt": [
-      "Use Ponytail mode for this task.",
-      "Review this diff for over-engineering.",
-      "Find the smallest correct implementation."
+    "displayName": "Ponytail Accounting (Canada)",
+    "shortDescription": "Senior Canadian CPA & bookkeeper mode",
+    "longDescription": "CRA and Revenu Québec compliant accounting mode: GST/HST/PST/QST, payroll ceilings, T1/T2, balanced journal entries, and plain-English audit reviews.",
+    "developerName": "LukeNolet",
+    "category": "Finance",
+    "capabilities": [
+      "Instructions",
+      "Lifecycle hooks"
     ],
-    "brandColor": "#111111",
+    "websiteURL": "https://github.com/LukeNolet/ponytail-accounting",
+    "defaultPrompt": [
+      "Use Canadian accounting mode for this task.",
+      "Review this GST/HST return and trial balance for CRA risks.",
+      "Show 2026 Canadian sales tax and payroll rates."
+    ],
+    "brandColor": "#B91C1C",
     "composerIcon": "./assets/codex-icon.png",
     "logo": "./assets/logo.png"
   }

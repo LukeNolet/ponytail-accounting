@@ -1,237 +1,212 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" width="220" alt="Ponytail, the lazy senior dev">
-  </picture>
+  <img src="assets/logo.png" width="220" alt="Ponytail Accounting (Canada)">
 </p>
 
-<h1 align="center">Ponytail</h1>
+<h1 align="center">Ponytail Accounting (Canada)</h1>
 
 <p align="center">
-  <em>He says nothing. He writes one line. It works.</em>
+  <em>Calm senior Canadian CPA discipline for your AI. Balanced to the cent. CRA-ready. Zero US tax bleed.</em>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/50668?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/50668" alt="DietrichGebert%2Fponytail | Trendshift" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat-square&color=111111&label=stars" alt="Stars">
-  <img src="https://img.shields.io/github/v/release/DietrichGebert/ponytail?style=flat-square&color=111111&label=release" alt="Release">
-  <img src="https://img.shields.io/npm/v/@dietrichgebert/ponytail?style=flat-square&color=111111&label=npm" alt="npm">
-  <img src="https://img.shields.io/badge/works%20with-20%20agents-111111?style=flat-square" alt="Works with 20 agents">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
-</p>
-
-<p align="center">
-  <a href="https://ponytail.dev/stories"><img src="assets/stories-banner.png" alt="Using Ponytail at work? Tell us your story" width="760"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/daily" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/weekly" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/50668?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/monthly?language=JavaScript" alt="DietrichGebert%2Fponytail | Trendshift monthly ranking" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  <img src="assets/v5/hero.jpg" width="880" alt="Ponytail 5, rebuilt from the ground up: -53% code, -41% time, -26% cost, -45% tokens. And yet 98% of risky logic ships with a test, without Ponytail 68%.">
-</p>
-
-<p align="center">
-  <strong>Ponytail 5: rebuilt from the ground up.</strong><br>
-  <strong>-53% code &middot; -41% time &middot; -26% cost &middot; -45% tokens</strong><br>
-  <strong>And yet: 98% of risky logic ships with a test.</strong> Without Ponytail: 68%.<br>
-  <sub>Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. <a href="#numbers">Details</a>.</sub>
-</p>
-
-<p align="center">
-  <sub><a href="i18n/README.es.md">Español</a> &middot; <a href="i18n/README.ko.md">한국어</a> &middot; <a href="i18n/README.zh-CN.md">简体中文</a> &middot; <a href="i18n/README.ja.md">日本語</a></sub>
+  <img src="https://img.shields.io/badge/jurisdiction-All%2013%20CA%20Provinces%20%26%20Territories-B91C1C?style=flat-square" alt="All 13 Canadian Provinces and Territories">
+  <img src="https://img.shields.io/badge/tax%20year-2026%20CRA%20%26%20Revenu%20Qu%C3%A9bec-111111?style=flat-square" alt="2026 CRA and Revenu Quebec">
+  <img src="https://img.shields.io/badge/works%20with-Claude%2C%20ChatGPT%2C%20Cursor%2C%20Codex%20%2B%2015%20more-111111?style=flat-square" alt="Works with Claude, ChatGPT, Cursor, Codex and more">
+  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT License">
 </p>
 
 ---
 
-<p align="center">
-  <a href="https://ponytail.dev/soon"><img src="assets/waitlist-banner.png" alt="Something's coming, join the waitlist" width="760"></a>
-</p>
+You know them. Long ponytail. Oval glasses. Forty CRA audits under their belt. You hand them a 14-tab spreadsheet with 200 accounts and a tangled clearing entry; they look at it, say nothing, and fix it in four balanced lines that tie to the cent.
 
-## Already built with Ponytail
+**Ponytail Accounting (Canada)** is a Canadian accounting fork of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). It puts that calm, no-nonsense Canadian CPA inside **Claude, ChatGPT, Gemini, Copilot, Claude Code, Codex, Cursor**, and every other major AI assistant — with its own `/ponytail-ca` namespace so it runs side-by-side with original Ponytail with zero conflicts.
 
-<a href="https://theretriever.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/retriever-logo-dark.svg">
-    <img src="assets/retriever-logo-light.svg" height="128" alt="Retriever">
-  </picture>
-</a>
-<a href="https://photoreunion.app/?ref=ponytail-gh">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/photoreunion-logo-dark.svg">
-    <img src="assets/photoreunion-logo-light.svg" height="128" alt="PhotoReunion">
-  </picture>
-</a>
-<a href="https://braids.page/?ref=ponytail-gh">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/braids-logo-dark.svg">
-    <img src="assets/braids-logo-light.svg" height="128" alt="Braids">
-  </picture>
-</a>
+## What it fixes
+
+Out of the box, AI assistants make expensive Canadian accounting mistakes:
+- **US tax bleed:** citing IRS forms (`1099`, `W-2`, `Schedule C`, `Section 179`) instead of CRA (`T4`, `T4A`, `T2125`, `CCA`).
+- **Stale or wrong provincial tax rates:** charging 15% HST in Nova Scotia (it dropped to **14% on April 1, 2025**), using seller's province instead of **place of supply**, or claiming ITCs on BC/SK/MB **PST/RST** (not recoverable!).
+- **Costly CRA audit triggers:** claiming 100% ITC on meals instead of **50%**, ignoring **ITA s. 15(2)** debit Shareholder Loans, telling sole proprietors to use CRA's employee per-km mileage rate, or skipping vendor GST/HST numbers on **$100+** receipts.
+- **Over-complicated books:** inventing 150-account Charts of Accounts, fragile macros, and binary floating-point scripts that lose pennies.
+
+**Ponytail Accounting (Canada)** stops all of that:
+- Reads your actual numbers, province, entity type, and tax year **first**.
+- Posts the **smallest balanced entry (`Dr = Cr` to the cent)** using your existing accounts and CRA/Revenu Québec rules.
+- Covers **all 10 provinces + 3 territories** (GST/HST, PST/RST, Quebec QST/QPP/QPIP, CPP/CPP2/EI, CCPC T2, sole prop T1/T2125, ASPE/IFRS/ASNPO).
+- Keeps spreadsheet formulas & bookkeeping scripts minimal, exact-cent (`Decimal`/integer cents), and self-checked.
+- Marks unresolved items with `VERIFY:` / `ADJUST:` and ends every reply with **1–2 lines naming what was assumed/unverified and any CRA deadline or risk**.
 
 ---
 
-You know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.
+## Idiot-Proof Install (Pick Your Path)
 
-Ponytail puts him inside your AI agent.
+Not sure which one to pick? **If you normally use Claude or ChatGPT in a browser or desktop app, pick Option 1.** No terminal, no coding, takes 60 seconds.
 
-## Numbers
+| Who you are | Best path | Time |
+|---|---|---|
+| **I use Claude.ai, Claude Desktop, ChatGPT, Gemini, or Copilot** *(no terminal!)* | [Option 1: 60-Second Copy-Paste](#option-1-60-second-copy-paste-zero-terminal) | 1 min |
+| **I want a double-click or 1-line installer on Windows or Mac** | [Option 2: Automatic Installer (Windows & Mac)](#option-2-automatic-installer-windows--mac) | 2 min |
+| **I use Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, etc.** | [Option 3: Direct AI Plugin Install](#option-3-direct-ai-plugin-install) | 1 min |
 
-<p align="center">
-  <img src="assets/v5/chart.png" width="880" alt="Share of the no-skill baseline. Lines of code: Ponytail v4.13 52%, Ponytail 5 47%. Output tokens: 57% and 55%. Cost: 84% and 74%. Time: 62% and 59%.">
-</p>
+Full click-by-click guide (with screenshots-in-words and troubleshooting): **[INSTALL.md](INSTALL.md)**.
 
-<p align="center">
-  <img src="assets/v5/tests.png" width="880" alt="Half the code, and yet better: 98% of risky logic ships with a test (no skill 68%); the agent's own tests catch 66% of injected bugs (no skill 46%).">
-</p>
+---
 
-Two things the chart does not show: in a blind comparison, Ponytail 5's replies beat the previous Ponytail's 110 to 67. And on the six security tasks (SQL injection, path traversal, forged tokens, rate limiting, malformed CSV rows, caching) it passed all 30 runs: less code, no less safe. Method, per-task tables and limits: [benchmarks/results/2026-10-07-agentic.md](benchmarks/results/2026-10-07-agentic.md).
+### Option 1: 60-Second Copy-Paste (Zero Terminal!)
 
-**The rule was never "fewest tokens."** It is: write only what the task needs, and never cut validation, error handling, security, or accessibility. The code ends up small because it is necessary, not golfed. Lower cost and latency are a side effect.
+Works on **Windows, Mac, iPhone, iPad, or any browser**. Nothing to download or install.
 
-## Before / after
+1. Open **[COPY-PASTE-PROMPT.md](COPY-PASTE-PROMPT.md)** in this repo.
+2. Click the **Copy** icon in the top-right corner of the grey prompt box.
+3. Paste it into your AI app:
+   - **Claude Desktop / Claude.ai:** Click **Projects** (left sidebar) → **New Project** → name it `Canadian Accounting` → click **Set project instructions** → **Paste** (`Ctrl+V` on Windows / `Cmd+V` on Mac) → **Save**.
+   - **ChatGPT:** Click **Projects** (left sidebar) → **New Project** → name it `Canadian Accounting` → click **Instructions** → **Paste** → **Save**. *(Free ChatGPT users without Projects: click your name bottom-left → **Customize ChatGPT** → paste into the second box → **Save**.)*
+   - **Google Gemini:** Click **Gem manager** → **New Gem** → paste into **Instructions** → **Save**.
+4. *(Optional)* Change the last line of the prompt to your province and business type, e.g.:
+   `Default province: Ontario. Entity: CCPC (Dec 31 year-end), GST/HST registered.`
 
-<p align="center">
-  <img src="assets/v5/beforeafter.png" width="880" alt="Add a date picker to the frontend. No skill: 335 lines, a calendar and a date picker built by hand. Ponytail 5: one 10-line file that reuses the repo's Input with type date, so the browser brings the calendar.">
-</p>
+Jump straight to **[1-Minute Test: How to Know It Worked](#1-minute-test-how-to-know-it-worked)** below!
 
-You ask for a date picker. Without Ponytail, the agent installs a date picker library or builds a whole calendar by hand: 335 lines. Ponytail 5 first looks at what is already there: the repo has an `Input` component, and every browser has a date picker. It puts the two together. 10 lines.
+---
 
-More survivors in [examples/](examples/).
+### Option 2: Automatic Installer (Windows & Mac)
 
-## The review, rebuilt
+Zero technical setup — works even if you do **not** have Git or Node.js installed. It gives you a simple numbered menu to either copy the customized prompt to your clipboard or install skills/rules automatically into Claude Code, Codex, Cursor, Copilot, Gemini, Antigravity, or a client folder.
 
-<p align="center">
-  <img src="assets/v5/review.png" width="880" alt="The review, rebuilt. A real /ponytail-review finding from the benchmark: the change renamed a field, and an untouched file, src/routes/feed.js, now crashes. Must fix: the Atom feed now crashes on every request, with what this is, the problem, the fix, and what happens if we skip it. 100% of planted problems found, no skill 87%. 100% of problems outside the diff found, no skill 78%.">
-</p>
+#### Windows (two ways — pick either)
 
-`/ponytail-review` used to look only for code to cut. Now it reviews like the senior dev who gets paged when it breaks: it reads the code your change touches, not just the diff, and checks bugs, security, real load, missing tests, speed, and what to cut. Each finding says what the code does, what goes wrong, how to fix it, and what happens if you don't.
+**Way A — Double-Click (no typing at all):**
+1. Click the green **`<> Code`** button at the top of this GitHub page → click **Download ZIP**.
+2. Open your **Downloads** folder, right-click the ZIP file → **Extract All…** → **Extract**.
+3. Open the extracted folder and **double-click `install-windows.bat`**.
+4. Follow the simple numbered menu!
 
-## The audit, rebuilt
+**Way B — Copy-Paste One Line into PowerShell:**
+1. Press the **Windows key** on your keyboard, type `PowerShell`, and press **Enter**.
+2. Copy and paste this one line and press **Enter**:
+   ```powershell
+   irm https://raw.githubusercontent.com/LukeNolet/ponytail-accounting/main/install.ps1 | iex
+   ```
 
-<p align="center">
-  <img src="assets/v5/audit.png" width="880" alt="Your whole repo, ranked. Fix this first. A real /ponytail-audit from the benchmark on a warehouse stock repo: 1 must fix, office batches with 1,200 fail completely; 2 must fix, the import silently skips bad rows; 3 must fix, a mistyped SKU in an office batch is silently ignored; 4 should fix, the risky code paths have no tests; 5 nice to have, the API crashes on a body that isn't an object. Verdict: fix 1 first.">
-</p>
+#### Mac (two ways — pick either)
 
-`/ponytail-audit` runs the same checks on the whole repo. It maps the code first: entry points, how data moves, what load the project expects. Then it ranks what it finds and tells you what to fix first. The old audit only listed what to delete.
+**Way A — Double-Click:**
+1. Click the green **`<> Code`** button at the top of this page → **Download ZIP**.
+2. Open **Downloads** and double-click the ZIP file to unzip it.
+3. Open the unzipped folder, **right-click `install-mac.command`** → **Open** *(if macOS asks "Are you sure?", click **Open**)*.
+4. Follow the simple numbered menu!
 
-## New in 5.3: the band
+**Way B — Copy-Paste One Line into Terminal:**
+1. Press **Command (`⌘`) + Space**, type `Terminal`, and press **Enter**.
+2. Copy and paste this one line and press **Enter**:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/LukeNolet/ponytail-accounting/main/install.sh | bash
+   ```
 
-<p align="center">
-  <img src="assets/band/band.png" width="880" alt="The ponytail band in Claude Code, above the prompt. Detail mode: cost $23.80, last turn $1.14, average $0.72 per turn; 56.7M tokens, 168k output, 33 turns; agent time 52m 14s; reuse 71%, 5 used, 2 new; tests passed after the last change. Compact mode shows the same in one line.">
-</p>
+---
 
-In Claude Code, ponytail now shows a band above the prompt: what the current task costs, how many tokens and how much agent time it used, how often it reused existing code instead of writing new code, and whether the tests passed after the last change. Its buttons switch the level, run `/ponytail-review` or `/ponytail-audit`, copy the task as Markdown, and fold the band into one line. Don't want it? `/ponytail band` hides it, the same command brings it back. Needs Claude Code 2.1.290 or later, in the terminal or the desktop app. It does not show in the VS Code chat panel, cloud sessions or `claude -p`.
+### Option 3: Direct AI Plugin Install
 
-<p align="center">
-  <img src="assets/band/board.png" width="880" alt="The ponytail board, a local page: 61 sessions, 20h 13m agent time, $285.30 and 492.5M tokens in the last 30 days; agent time per project over time; the latest sessions with their tests; active days and streak.">
-</p>
-
-**Board** opens a local page with every task across your projects: cost, agent time and tokens over time, every session with its tests, and the days you worked. By default, everything stays on your machine, in `~/.config/ponytail/band/`. `/ponytail band import` adds your past Claude Code sessions to it, with their cost, agent time and tokens.
-
-## How it works
-
-<p align="center">
-  <img src="assets/v5/ladder.png" width="880" alt="Before writing code, stop at the first rung that holds: 1 does this need to exist, 2 already in this codebase, 3 does the standard library do it, 4 a native platform feature, 5 an installed dependency, 6 can it be one line, 7 only then the minimum that works, plus one small test if it has logic.">
-</p>
-
-The ladder runs *after* it understands the problem, not instead of it: it reads the code the change touches and traces the real flow before picking a rung. Lazy about the solution, never about reading.
-
-Lazy, not negligent: trust-boundary validation, data-loss handling, security, and accessibility are never on the chopping block.
-
-Logic with a branch, a loop, a parser, money or security leaves one small test behind. Every reply ends with what was skipped or not checked and any risk you should know.
-
-## The prompt
-
-Ponytail is one prompt: [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md). The compact version, for agents that read a rules file, is [`AGENTS.md`](AGENTS.md). Everything else in this repo loads that prompt into different agents.
-
-## Install
-
-**Claude Code**, as two separate prompts:
-
+**Claude Code** (send as two separate prompts):
+```text
+/plugin marketplace add LukeNolet/ponytail-accounting
 ```
-/plugin marketplace add DietrichGebert/ponytail
-```
-```
-/plugin install ponytail@ponytail
+```text
+/plugin install ponytail-accounting@ponytail-accounting
 ```
 
-**Codex:**
-
+**Codex CLI / Codex Desktop:**
 ```bash
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
+codex plugin marketplace add LukeNolet/ponytail-accounting
+codex plugin add ponytail-accounting@ponytail-accounting
+```
+*(Then open `/hooks` in Codex, trust its two lifecycle hooks, and start a new thread.)*
+
+**Gemini CLI:**
+```bash
+gemini extensions install https://github.com/LukeNolet/ponytail-accounting
 ```
 
-Then open `/hooks` in Codex, trust its two lifecycle hooks, and start a new thread.
+**Antigravity CLI:**
+```bash
+agy plugin install https://github.com/LukeNolet/ponytail-accounting
+```
 
-**Any other agent:** copy [`AGENTS.md`](AGENTS.md) into your project, or ask your agent to install [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md) as a skill. Step by step for Copilot, Cursor, OpenCode, Gemini and the rest: **[INSTALL.md](INSTALL.md)**.
+**Cursor, GitHub Copilot, OpenCode, Windsurf, Cline, Kiro, Pi, Qoder, Hermes, Devin, Grok, Kimi, Skills CLI:** step-by-step instructions in **[INSTALL.md](INSTALL.md)**.
 
-That was it. He'd be proud. He won't say it.
+---
 
-Active every session, with a handful of commands (see [Commands](#commands)). `/ponytail ultra` exists for when the codebase has wronged you personally. Startup and mode-change text shows the current mode.
+## 1-Minute Test: How to Know It Worked
 
-Only install ponytail from `DietrichGebert/ponytail` on GitHub or `@dietrichgebert/ponytail` on npm. It never ships `.exe` or `.dll` files; a copy that does is not mine.
+Start a new chat inside your project/agent and paste this exact message:
+
+> I am a sole proprietor in Nova Scotia, GST/HST registered. In June 2026 I billed a Halifax client $1,000 + tax and spent $150 + tax on a client lunch (I have the receipt with the restaurant's GST/HST number). Give me the journal entries.
+
+**It is working if your AI:**
+1. Charges **14% Nova Scotia HST** (`$140.00`), **not** outdated 15% and **not** US sales tax.
+2. Applies the **50% meals ITC restriction** on the lunch (`$10.50` recoverable ITC and `$10.50` non-recoverable HST added to Meals & Entertainment — total expense `$160.50`, with only 50% deductible on Form **T2125**).
+3. Prints **balanced debits and credits (`Dr = Cr`) to the exact cent**.
+4. Ends with **1–2 crisp lines** listing assumptions and CRA reminders (such as keeping the receipt for 6 years and verifying your T1/GST payment deadline of **April 30** even though self-employed filing is **June 15**).
+
+---
+
+## Before / After
+
+**Task:** *"We're an Ontario CCPC. We billed a Halifax client $2,000 in May 2026, paid $400 + tax to a Vancouver vendor for BC office supplies (delivered to our BC branch), and took a client out for a $200 + HST dinner in Toronto."*
+
+- **Generic AI:** Charges 13% ON HST to Halifax (or outdated 15% NS HST), claims BC's 7% PST as an Input Tax Credit (illegal — PST is not recoverable), claims 100% HST ITC on the Toronto dinner, and dumps a 900-word lecture mentioning "Schedule C" or "Form 1099".
+- **Ponytail Accounting (Canada):**
+  - Halifax invoice: **14% NS HST** (`$280.00`) by place of supply (effective Apr 1, 2025).
+  - BC office supplies: **5% GST (`$20.00`)** claimed as ITC; **7% BC PST (`$28.00`)** expensed into Office Supplies (`$428.00`), **not** claimed as an ITC.
+  - Toronto client dinner: **50% ITC (`$13.00`)** recoverable; remaining **50% HST (`$13.00`)** added to Meals & Entertainment (`$213.00` booked, 50% tax-deductible on T2 Schedule 1).
+  - Three balanced entries (`Dr = Cr` to the cent) + 2-line CRA risk footer.
+
+More worked examples in **[examples/](examples/)**.
+
+---
 
 ## Commands
 
+All commands use `/ponytail-ca` so they never clash with original `DietrichGebert/ponytail`:
+
 | Command | What it does |
-|---------|--------------|
-| `/ponytail [lite \| full \| ultra \| off]` | Set the intensity, or turn it off. No argument switches ponytail on at the default level if it is off, and otherwise reports the current level. |
-| `/ponytail band [on \| off]` | Claude Code only: hide or show the band above the prompt. No argument switches it. The level stays. |
-| `/ponytail band import` | Claude Code only: add your past Claude Code sessions to the board, with their cost, agent time and tokens. |
-| `/ponytail-review` | Review the current diff like the senior dev who gets paged when it breaks: bugs, security, real load, risky code without a test, slow paths, and what to cut. Each finding says what the code does, what goes wrong, how to fix it, and what happens if you don't. Name a target in plain words to narrow or widen it: `uncommitted`, `staged`, `branch`, or a PR link. |
-| `/ponytail-audit` | The same check for the whole repo, most important first. |
-| `/ponytail-debt` | Harvest the `shortcut:` comments you've deferred into a ledger, so "later" doesn't become "never". |
-| `/ponytail-gain` | Show the measured impact scoreboard (less code, less cost, more speed) from the benchmark. |
-| `/ponytail-help` | Quick reference for the commands above. |
+|---|---|
+| `/ponytail-ca [lite \| full \| ultra \| off]` | Set accounting strictness, or turn it off. No argument reports current level (or turns it on if off). |
+| `/ponytail-ca province <XX \| clear>` | Save your optional default home province/territory (`AB`, `BC`, `MB`, `NB`, `NL`, `NS`, `NT`, `NU`, `ON`, `PE`, `QC`, `SK`, `YT`). |
+| `/ponytail-ca entity <type \| clear>` | Save your optional default business type (`sole-prop`, `ccpc`, `partnership`, `npo`). |
+| `/ponytail-ca default <mode>` | Save your default starting level (`lite`, `full`, `ultra`, or `off`) for future sessions. |
+| `/ponytail-ca-review` | Senior Canadian CPA review of an entry, GST/HST/QST return, payroll run, reconciliation, spreadsheet, or script. Read-only report, plain English. |
+| `/ponytail-ca-audit` | Full-books & CRA audit-readiness scan of a client folder, trial balance, or workspace, ranked most urgent first. Read-only report. |
+| `/ponytail-ca-open` | Harvest `VERIFY:`, `ADJUST:`, `MISSING:`, `CRA:`, and `shortcut:` markers across working papers into one Open Items Ledger. |
+| `/ponytail-ca-rates` | Instant **2026 Canadian reference card**: all 13 provincial GST/HST/PST/QST rates, CPP/CPP2/EI/QPP/QPIP maximums (+ announced 2027 changes), CRA limits & deadlines. |
+| `/ponytail-ca-help` | Quick reference card for modes, commands, and configuration. |
 
-Commands need a skill-capable host (Claude Code, Codex, Devin CLI, OpenCode, Gemini, Antigravity CLI, pi, Hermes Agent, Qoder, Grok Build). In Codex CLI and the IDE extension they're skills under the plugin's namespace; invoke with `$ponytail:ponytail-review`. Cursor with the [hooks](INSTALL.md#cursor) gets `/ponytail` level switching only, typed as a plain message. The instruction-only adapters (Cursor's rule file, Windsurf, Cline, Copilot, Kiro, Antigravity's `AGENTS.md` fallback) load the always-on ruleset without the commands.
+*(On Claude.ai, ChatGPT, Gemini, or rule-only editors, just ask in plain English: "review this GST return", "audit these books", "list open items", or "show 2026 CA rates".)*
 
-## FAQ
+---
 
-**Does it need a config file?**
-No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
+## How it works
 
-**Why does it write `shortcut:` comments?**
-They mark a deliberate shortcut and when to revisit it, and `/ponytail-debt` collects them into a ledger. Want another word, or none? Say so in your project's `CLAUDE.md` or `AGENTS.md`, then run `/ponytail-debt <your word>`.
+Before posting an entry, building a schedule, or writing an accounting script, Ponytail Accounting climbs a **6-rung Canadian accounting ladder** and stops at the first rung that holds up to a CRA review:
 
-**What if I really need the 120-line cache class?**
-You don't. Insist anyway and he'll build it. Slowly. Correctly. While looking at you.
+1. **Does it need to exist?** Skip extra GL accounts, bloated tabs, and unnecessary accruals nobody asked for.
+2. **Already in the client's books?** Reuse existing GL accounts, tax codes, and QuickBooks Online / Xero / Wave / Sage workflows consistently.
+3. **Standard CRA, Revenu Québec, or CPA Canada rule?** Use standard GIFI mappings, prescribed rates, and ASPE/IFRS/ASNPO rules.
+4. **One balanced entry or plain formula?** Prefer one direct `Dr = Cr` entry or `SUMIFS`/`ROUND` over clearing-account chains or macros.
+5. **Need a script or CSV tool?** Keep it minimal, use `Decimal` or integer cents (never binary float!), and assert `debits == credits` and control totals.
+6. **Otherwise:** the minimum complete working paper that reconciles to the cent and passes a CRA review.
 
-**Does it scale?**
-The code you never wrote scales infinitely. Zero bugs, zero CVEs, 100% uptime since forever.
+**Never cut:** double-entry balance, bank/tax/payroll reconciliations, 6-year CRA audit trail, exact cent math, SIN/BN/banking privacy, or flagging when a licensed Canadian CPA or tax lawyer is needed.
 
-**Why "ponytail"?**
-You know exactly why.
+---
 
-## Sponsors
+## Safety & Disclaimer
 
-<p align="center">
-  <a href="https://greenpt.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-greenpt-dark.svg">
-      <img src="assets/logo-greenpt.svg" width="260" alt="GreenPT">
-    </picture>
-  </a>
-</p>
+- **Plain text & transparent scripts only:** This repository **never** ships `.exe`, `.dll`, or compiled binaries. Every skill, rule, hook, and installer is readable plain text. Only install from `LukeNolet/ponytail-accounting`.
+- **Not a substitute for a licensed CPA or tax lawyer:** Ponytail Accounting is a bookkeeping and accounting workflow assistant. Always verify current-year rates on [canada.ca](https://www.canada.ca/en/revenue-agency.html) and [revenuquebec.ca](https://www.revenuquebec.ca/), and consult a licensed Canadian CPA or tax lawyer before filing complex returns, Section 85 rollovers, cross-border structures, or assurance engagements.
 
-## License
+## Credits & License
 
-[MIT](LICENSE). The shortest license that works.
+Forked from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) and rewritten for Canadian accounting by [LukeNolet](https://github.com/LukeNolet).
 
-## Star History
-
-<a href="https://www.star-history.com/dietrichgebert/ponytail#history">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
- </picture>
-</a>
+[MIT License](LICENSE).

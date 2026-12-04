@@ -1,48 +1,65 @@
 {
-  "name": "@dietrichgebert/ponytail",
-  "version": "5.3.3",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
-  "keywords": ["opencode-plugin", "opencode", "ponytail", "pi-package", "pi", "skills", "qoder"],
+  "name": "ponytail-accounting",
+  "version": "1.0.0",
+  "description": "Senior Canadian CPA & bookkeeper mode for AI agents — GST/HST/PST/QST, CRA/Revenu Québec compliance, balanced entries, and idiot-proof setup.",
+  "keywords": [
+    "canadian-accounting",
+    "cra",
+    "gst-hst",
+    "bookkeeping",
+    "cpa",
+    "ponytail",
+    "opencode-plugin",
+    "pi-package",
+    "skills"
+  ],
   "license": "MIT",
   "author": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "LukeNolet",
+    "url": "https://github.com/LukeNolet"
   },
-  "homepage": "https://github.com/DietrichGebert/ponytail",
+  "homepage": "https://github.com/LukeNolet/ponytail-accounting",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DietrichGebert/ponytail.git"
+    "url": "git+https://github.com/LukeNolet/ponytail-accounting.git"
   },
   "bugs": {
-    "url": "https://github.com/DietrichGebert/ponytail/issues"
+    "url": "https://github.com/LukeNolet/ponytail-accounting/issues"
   },
-  "main": "./.opencode/plugins/ponytail.mjs",
+  "main": "./.opencode/plugins/ponytail-ca.mjs",
   "exports": {
-    ".": "./.opencode/plugins/ponytail.mjs",
-    "./plugin": "./.opencode/plugins/ponytail.mjs"
+    ".": "./.opencode/plugins/ponytail-ca.mjs",
+    "./plugin": "./.opencode/plugins/ponytail-ca.mjs"
   },
   "files": [
     "AGENTS.md",
+    "COPY-PASTE-PROMPT.md",
     "hooks/",
     "skills/",
+    "commands/",
     ".opencode/",
     ".qoder/",
     ".qoder-plugin/",
     "pi-extension/",
-    "!pi-extension/test/",
     "scripts/uninstall.js",
     "scripts/cursor-hooks.js",
+    "install.sh",
+    "install.ps1",
+    "install-windows.bat",
+    "install-mac.command",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test tests/*.test.js && npm test --prefix pi-extension"
+    "check:rules": "node scripts/check-rule-copies.js",
+    "check:versions": "node scripts/check-versions.js",
+    "test": "node scripts/check-rule-copies.js && node scripts/check-versions.js && node --test tests/*.test.js"
   },
   "pi": {
-    "extensions": ["./pi-extension/index.js"],
-    "skills": ["./skills"]
-  },
-  "publishConfig": {
-    "access": "public"
+    "extensions": [
+      "./pi-extension/index.js"
+    ],
+    "skills": [
+      "./skills"
+    ]
   }
 }
-

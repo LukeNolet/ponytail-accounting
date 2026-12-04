@@ -1,8 +1,8 @@
 {
-  "name": "ponytail-pi-extension-dev",
+  "name": "ponytail-accounting-pi-extension-dev",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test ./test/*.test.js"
+    "test": "node --test ../tests/pi-extension.test.js"
   }
 }

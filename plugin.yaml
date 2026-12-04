@@ -1,21 +1,21 @@
-name: ponytail
-version: 5.3.3
-description: Lazy senior dev mode for Hermes Agent, always-on context, bundled skills, and slash commands.
-author: Dietrich Gebert
+name: ponytail-accounting
+version: 1.0.0
+description: Senior Canadian CPA and bookkeeper mode for Hermes Agent — GST/HST/PST/QST, CRA/Revenu Québec compliance, balanced entries, and plain-English reviews.
+author: LukeNolet (forked from DietrichGebert/ponytail)
 provides_hooks:
   - pre_llm_call
   - pre_gateway_dispatch
 provides_commands:
-  - ponytail
-  - ponytail-review
-  - ponytail-audit
-  - ponytail-debt
-  - ponytail-gain
-  - ponytail-help
+  - ponytail-ca
+  - ponytail-ca-review
+  - ponytail-ca-audit
+  - ponytail-ca-open
+  - ponytail-ca-rates
+  - ponytail-ca-help
 provides_skills:
-  - ponytail
-  - ponytail-review
-  - ponytail-audit
-  - ponytail-debt
-  - ponytail-gain
-  - ponytail-help
+  - ponytail-ca
+  - ponytail-ca-review
+  - ponytail-ca-audit
+  - ponytail-ca-open
+  - ponytail-ca-rates
+  - ponytail-ca-help

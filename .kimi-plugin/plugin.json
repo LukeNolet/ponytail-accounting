@@ -1,15 +1,15 @@
 {
-  "name": "ponytail",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "name": "ponytail-accounting",
+  "description": "Senior Canadian CPA & bookkeeper mode. Balanced entries to the cent, CRA and Revenu Québec compliance (GST/HST/PST/QST, payroll, T1/T2), zero US tax bleed.",
   "author": {
-    "name": "Dietrich Gebert",
-    "url": "https://github.com/DietrichGebert"
+    "name": "LukeNolet",
+    "url": "https://github.com/LukeNolet"
   },
-  "homepage": "https://github.com/DietrichGebert/ponytail",
+  "homepage": "https://github.com/LukeNolet/ponytail-accounting",
   "license": "MIT",
   "interface": {
-    "displayName": "Ponytail",
-    "shortDescription": "Lazy senior dev mode: YAGNI, stdlib first, the least code that works."
+    "displayName": "Ponytail Accounting (Canada)",
+    "shortDescription": "Senior Canadian CPA & bookkeeper mode: balanced entries, CRA/Revenu Québec accuracy."
   },
   "skills": "./skills/",
   "systemPromptPath": "./AGENTS.md"

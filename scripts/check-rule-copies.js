@@ -15,16 +15,33 @@ function stripFrontmatter(text) {
 const agents = read('AGENTS.md');
 const canonical = agents.replace(/\n\n\(Yes, this file also applies[\s\S]*?\)$/, '').trim();
 
-// Compact copies: same body as AGENTS.md, host-specific frontmatter stripped.
 const copies = [
-  ['.cursor/rules/ponytail.mdc', stripFrontmatter],
-  ['.windsurf/rules/ponytail.md', text => text.trim()],
-  ['.clinerules/ponytail.md', text => text.trim()],
-  ['.agents/rules/ponytail.md', text => text.trim()],
-  ['.qoder/rules/ponytail.md', text => text.trim()],
-  ['.github/copilot-instructions.md', text => text.trim()],
-  ['.kiro/steering/ponytail.md', stripFrontmatter],
+  [
+    '.cursor/rules/ponytail-ca.mdc',
+    stripFrontmatter,
+    `---\ndescription: Ponytail Accounting (Canada) — senior Canadian CPA & bookkeeper mode\nglobs:\nalwaysApply: true\n---\n\n${canonical}\n`,
+  ],
+  ['.windsurf/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
+  ['.clinerules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
+  ['.agents/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
+  ['.qoder/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
+  ['.github/copilot-instructions.md', text => text.trim(), `${canonical}\n`],
+  [
+    '.kiro/steering/ponytail-ca.md',
+    stripFrontmatter,
+    `---\ntitle: Ponytail Accounting (Canada)\ninclusion: always\n---\n\n${canonical}\n`,
+  ],
 ];
+
+if (process.argv.includes('--sync')) {
+  for (const [relPath, , rendered] of copies) {
+    const abs = path.join(root, relPath);
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fs.writeFileSync(abs, rendered, 'utf8');
+    console.log(`synced ${relPath}`);
+  }
+  process.exit(0);
+}
 
 let failed = false;
 
@@ -36,27 +53,31 @@ for (const [relPath, normalize] of copies) {
   }
 }
 
-// SKILL.md is the runtime source of truth and is longer than the compact body,
-// so it cannot be byte-compared. ponytail: canary, not full equality. Assert the
-// load-bearing rules survive verbatim in both the source and AGENTS.md. Changing
-// a rule's wording trips this, which is the reminder to propagate it everywhere.
-// Upgrade path: generate the copies from SKILL.md if this ever misses a real drift.
+// Assert load-bearing Canadian accounting invariants survive verbatim in
+// SKILL.md, AGENTS.md, and COPY-PASTE-PROMPT.md.
 const INVARIANTS = [
-  'in this codebase',                      // ladder rung: reuse what already exists (#217)
-  'grep every caller',                     // root-cause bug fix (#245)
-  'never about the change itself',         // scope: callers, tests and fixtures the change breaks
-  'shortcut: <the limit>, <when to upgrade>',   // shortcut marker comment
-  'correct on edge cases',                 // robust-variant rule
-  'Lazy code without its check is unfinished', // test reflex
-  // the "never cut" carve-outs: pin each so a reword in either file can't silently drop one.
-  'validation at trust boundaries',
-  'prevents data loss',
-  'security',
-  'accessibility',
+  'place of supply',
+  '14%',
+  'Revenu Québec',
+  '$30,000',
+  '50%',
+  'ITA s. 15(2)',
+  'T2 Schedule 1',
+  'VERIFY:',
+  'ADJUST:',
+  'Dr = Cr',
+  '6-year record retention',
+  'licensed Canadian CPA',
 ];
 
-const skill = read('skills/ponytail/SKILL.md');
-const sources = [['skills/ponytail/SKILL.md', skill], ['AGENTS.md', agents]];
+const skill = read('skills/ponytail-ca/SKILL.md');
+const copyPaste = read('COPY-PASTE-PROMPT.md');
+const sources = [
+  ['skills/ponytail-ca/SKILL.md', skill],
+  ['AGENTS.md', agents],
+  ['COPY-PASTE-PROMPT.md', copyPaste],
+];
+
 for (const phrase of INVARIANTS) {
   for (const [label, text] of sources) {
     if (!text.includes(phrase)) {
@@ -67,8 +88,8 @@ for (const phrase of INVARIANTS) {
 }
 
 if (failed) {
-  console.error('Update the copied rule text, AGENTS.md, or SKILL.md so the shared rules match.');
+  console.error('Run `node scripts/check-rule-copies.js --sync` or update SKILL.md / AGENTS.md / COPY-PASTE-PROMPT.md.');
   process.exit(1);
 }
 
-console.log(`Rule copies match AGENTS.md; ${INVARIANTS.length} rule invariants present in SKILL.md and AGENTS.md.`);
+console.log(`Rule copies match AGENTS.md; ${INVARIANTS.length} Canadian accounting invariants present in SKILL.md, AGENTS.md, and COPY-PASTE-PROMPT.md.`);

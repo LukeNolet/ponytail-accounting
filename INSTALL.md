@@ -1,240 +1,304 @@
-# Install
+# Idiot-Proof Install Guide — Ponytail Accounting (Canada)
 
-Pick your agent below. Not listed? Most agents read [`AGENTS.md`](AGENTS.md): copy it into your project, or ask your agent to install [`skills/ponytail/SKILL.md`](skills/ponytail/SKILL.md) as a skill. Which files map to which agent: [Agent portability](docs/agent-portability.md).
+**No coding experience required.** Find the AI app you use below and follow the numbered clicks.
 
-The Claude Code and Codex plugins (and the Cursor hooks) run two tiny Node.js lifecycle hooks, so `node` needs to be on your PATH (note for Nix/nvm users: it must be on the non-interactive shell's PATH). If it isn't, the skills still work, but every hook call shows a harmless `node: command not found` error; installing Node (or putting it on that PATH) makes it go away.
+> **Safety note:** This repo is 100% plain-text prompts and readable scripts — zero `.exe`, `.dll`, or binary installers. You can read every line before running anything.
 
-## Claude Code
+---
 
-```
-/plugin marketplace add DietrichGebert/ponytail
-```
-```
-/plugin install ponytail@ponytail
-```
-(You have to send two separate prompts for the install to work) 
+## Quick Picker: Which section should I read?
 
-Same steps in the Claude Code Desktop app's Code tab: type the two `/plugin` commands above into the prompt box, or click the **+** button next to it, choose **Plugins** → **Add plugin** to browse your configured marketplaces, and manage marketplaces from **Customize** in the sidebar.
+- **I use Claude.ai, Claude Desktop, ChatGPT, Google Gemini, or Microsoft Copilot** → jump to **[Part 1: Zero-Terminal Setup](#part-1-zero-terminal-setup-claude-desktop-claudeai-chatgpt-gemini-copilot)** *(takes 60 seconds!)*
+- **I want an automatic installer on Windows or Mac** → jump to **[Part 2: Double-Click or 1-Line Installer](#part-2-double-click-or-1-line-installer-windows--mac)**
+- **I use Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, OpenCode, Antigravity, Windsurf, Cline, etc.** → jump to **[Part 3: Direct Install by AI Tool](#part-3-direct-install-by-ai-tool)**
 
-CodeBuddy installs the same plugin with the same two `/plugin` commands and switches levels with `/ponytail ultra` and so on; it has no subagent injection.
+---
 
-## Codex
+## Part 1: Zero-Terminal Setup (Claude Desktop, Claude.ai, ChatGPT, Gemini, Copilot)
 
+You do **not** need Git, Node.js, PowerShell, or Terminal for this.
+
+### Step 1: Copy the prompt
+1. Click **[COPY-PASTE-PROMPT.md](COPY-PASTE-PROMPT.md)** in this repository.
+2. Scroll to the grey box starting with `# Ponytail Accounting (Canada)`.
+3. Click the little **Copy** button in the top-right corner of that grey box.
+
+### Step 2: Paste it into your AI app
+
+#### Claude Desktop App or Claude.ai (Recommended — uses Claude Projects)
+1. Open **Claude** (the desktop app or [claude.ai](https://claude.ai)).
+2. In the left sidebar, click **Projects**.
+3. Click **+ New project**.
+4. Name it **`Canadian Accounting`** and click **Create project**.
+5. On the right side under **Instructions** (or **Set project instructions**), click to open the text box.
+6. Press **`Ctrl + V`** (Windows) or **`Cmd + V`** (Mac) to paste the prompt.
+7. *(Optional)* Scroll to the bottom line of what you pasted and replace `[Optional: ...]` with your province and business type, for example:
+   `Default province: Ontario. Entity: CCPC (Dec 31 year-end), GST/HST registered.`
+8. Click **Save instructions**.
+9. Done! Any chat you start inside your **Canadian Accounting** project — and any CSVs, PDFs, receipts, or spreadsheets you drag into it — automatically uses Canadian CPA rules.
+
+> **Don't have Claude Projects (Free plan)?**
+> Click your initials in the bottom-left corner → **Settings** → **Profile** → **What personal preferences should Claude consider in responses?** → Paste → **Save**. *(Or simply attach `COPY-PASTE-PROMPT.md` at the start of any accounting chat!)*
+
+#### ChatGPT (Web, Windows App, or Mac App)
+**With ChatGPT Projects (Plus / Team / Pro):**
+1. Open [chatgpt.com](https://chatgpt.com) or the ChatGPT desktop app.
+2. In the left sidebar, hover over **Projects** and click **`+`** (**New project**).
+3. Name it **`Canadian Accounting`** and click **Create project**.
+4. Click **Add instructions** (or the **`...`** menu → **Instructions**).
+5. Press **`Ctrl + V`** (Windows) or **`Cmd + V`** (Mac) to paste the prompt.
+6. *(Optional)* Fill in your province and business type on the last line.
+7. Click **Save**.
+
+**Free ChatGPT plan (Custom Instructions):**
+1. Click your profile picture in the bottom-left (or top-right) corner.
+2. Click **Customize ChatGPT**.
+3. Paste the prompt into **"How would you like ChatGPT to respond?"** (if it tells you there is a character limit, paste the shorter [`AGENTS.md`](AGENTS.md) file instead — it fits cleanly!).
+4. Make sure **"Enable for new chats"** is switched ON and click **Save**.
+
+#### Google Gemini (Gems)
+1. Open [gemini.google.com](https://gemini.google.com).
+2. In the left sidebar, click **Gem manager** → **New Gem**.
+3. Name it **`Canadian Accounting`**.
+4. Paste the prompt into the **Instructions** box and click **Save**.
+
+#### Microsoft Copilot
+1. In Microsoft 365 Copilot / Copilot Studio, create a new **Agent** (or **Copilot Notebook**), name it `Canadian Accounting`, and paste the contents of [`COPY-PASTE-PROMPT.md`](COPY-PASTE-PROMPT.md) into **Instructions**.
+
+---
+
+## Part 2: Double-Click or 1-Line Installer (Windows & Mac)
+
+Works **without** Git or Node.js. Gives you a friendly numbered menu that can:
+- Copy a customized prompt (with your province & business type pre-filled!) straight to your clipboard, **or**
+- Install the 6 Canadian accounting skills and rules automatically for Claude Code, Codex, Cursor, Copilot, Gemini, Antigravity, Windsurf, Cline, Kiro, or any client folder on your computer.
+
+### Windows 10 / 11
+
+#### Method A: Double-Click (Easiest — zero typing!)
+1. At the top of this GitHub page, click the green **`<> Code`** button, then click **Download ZIP**.
+2. Open File Explorer → **Downloads**.
+3. Right-click **`ponytail-accounting-main.zip`** → click **Extract All…** → click **Extract**.
+4. Open the extracted **`ponytail-accounting-main`** folder.
+5. Double-click **`install-windows.bat`**.
+   - *If Windows SmartScreen shows a blue box saying "Windows protected your PC", click **More info** → **Run anyway**. (You can right-click `install-windows.bat` → Edit in Notepad first to confirm it is just 6 lines calling `install.ps1`.)*
+6. Type a number from the menu (e.g., `1` for clipboard, `3` for Claude Code, `5` for Cursor) and press **Enter**.
+7. Answer the two optional questions (your province and business type — or just press **Enter** to skip).
+
+#### Method B: One-Line Copy-Paste in PowerShell
+1. Press the **Windows key** on your keyboard.
+2. Type **`PowerShell`** and click **Windows PowerShell** (or **Terminal**).
+3. Copy this line, right-click inside the PowerShell window to paste it, and press **Enter**:
+   ```powershell
+   irm https://raw.githubusercontent.com/LukeNolet/ponytail-accounting/main/install.ps1 | iex
+   ```
+4. Follow the numbered menu!
+
+### macOS (MacBook / iMac)
+
+#### Method A: Double-Click
+1. At the top of this GitHub page, click the green **`<> Code`** button → **Download ZIP**.
+2. Open **Downloads** in Finder and double-click **`ponytail-accounting-main.zip`** to unzip it.
+3. Open the **`ponytail-accounting-main`** folder.
+4. **Right-click** (or Control-click) **`install-mac.command`** → click **Open**.
+   - *Why right-click instead of double-click? macOS blocks double-clicking scripts downloaded from the internet on the first try. Right-click → **Open** lets you approve it once.*
+5. Type a number from the menu and press **Return**.
+
+#### Method B: One-Line Copy-Paste in Terminal
+1. Press **`Command (⌘) + Space`** on your keyboard to open Spotlight.
+2. Type **`Terminal`** and press **Return**.
+3. Copy and paste this line into Terminal and press **Return**:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/LukeNolet/ponytail-accounting/main/install.sh | bash
+   ```
+4. Follow the numbered menu!
+
+### Linux
 ```bash
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
+curl -fsSL https://raw.githubusercontent.com/LukeNolet/ponytail-accounting/main/install.sh | bash
 ```
 
-Run `codex` and open `/hooks`, review and trust its two lifecycle hooks, and start a new thread.
-
-This same install also covers the Codex desktop app: restart the app after installing and it picks up the plugin.
-
-## GitHub Copilot CLI
-
+**Non-interactive / scripted install examples (IT admins & power users):**
 ```bash
-copilot plugin marketplace add DietrichGebert/ponytail
-copilot plugin install ponytail@ponytail
+# macOS / Linux
+bash install.sh --target claude --province ON --entity ccpc --non-interactive
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target claude -Province ON -Entity ccpc -NonInteractive
 ```
 
-In an interactive Copilot CLI session, use the slash equivalents:
+---
 
-```
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
-```
+## Part 3: Direct Install by AI Tool
 
-Copilot CLI namespaces plugin commands by plugin name. For example:
+> **Note about Node.js for lifecycle hooks:** Claude Code, Codex, Copilot CLI, and Cursor hooks use tiny Node.js scripts so `/ponytail-ca lite|full|ultra|off` and `/ponytail-ca province ON` persist automatically across turns. If Node.js is not installed, the skills and `AGENTS.md` rules still work — installing [Node.js LTS](https://nodejs.org) simply enables automatic mode switching.
 
+### Claude Code (Terminal & Desktop App Code Tab)
+Send these as **two separate prompts** inside Claude Code:
 ```text
-/ponytail:ponytail ultra
-/ponytail:ponytail-review
+/plugin marketplace add LukeNolet/ponytail-accounting
 ```
-
-## Pi agent harness
-
+```text
+/plugin install ponytail-accounting@ponytail-accounting
 ```
-pi install git:github.com/DietrichGebert/ponytail
-```
+*(In Claude Desktop's **Code** tab, type those two prompts into the chat box, or click **+** → **Plugins** → **Add plugin**.)*
 
-## Kimi Code
-
-In Kimi Code, run `/plugins install https://github.com/DietrichGebert/ponytail`, then `/reload` or start a new session. The plugin puts [`AGENTS.md`](AGENTS.md) into the system prompt every turn and adds the six skills, which Kimi also offers as `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain` and `/ponytail-help`. Level switching (`/ponytail lite`) loads the skill for that turn; there is no persistent mode flag in Kimi.
-
-## Oh My Pi (omp)
-
+### Codex (CLI & Desktop App)
 ```bash
-omp plugin marketplace add DietrichGebert/ponytail
-omp plugin install ponytail@ponytail
+codex plugin marketplace add LukeNolet/ponytail-accounting
+codex plugin add ponytail-accounting@ponytail-accounting
 ```
+Then open `/hooks` in Codex, review and trust its two lifecycle hooks, and start a new thread. Restart Codex Desktop if it was open.
 
-omp runs ponytail's Pi extension unchanged, so the ruleset is injected every turn as in Pi (verified with omp 18.6.1). Start a new session after installing.
-
-## OpenCode
-
+### Cursor
+**Option A — Native hooks (supports `/ponytail-ca lite|full|ultra|off` and `/ponytail-ca province ON`):**
 ```bash
-opencode plugin add @dietrichgebert/ponytail
+git clone https://github.com/LukeNolet/ponytail-accounting
+node ponytail-accounting/scripts/cursor-hooks.js install
+```
+*(Add `--project` to install into one folder's `.cursor/hooks.json` instead of globally. Details in [docs/cursor-hooks.md](docs/cursor-hooks.md).)*
+
+**Option B — Always-on rule file (zero Node.js needed):**
+Copy [`.cursor/rules/ponytail-ca.mdc`](.cursor/rules/ponytail-ca.mdc) into your folder's `.cursor/rules/` directory.
+
+### GitHub Copilot CLI & VS Code Copilot Chat
+**Copilot CLI:**
+```bash
+copilot plugin marketplace add LukeNolet/ponytail-accounting
+copilot plugin install ponytail-accounting@ponytail-accounting
+```
+*(Or in an interactive Copilot CLI session: `/plugin marketplace add LukeNolet/ponytail-accounting` then `/plugin install ponytail-accounting@ponytail-accounting`.)*
+
+**VS Code / JetBrains / Visual Studio Copilot Chat (rule file):**
+Copy [`.github/copilot-instructions.md`](.github/copilot-instructions.md) into your workspace's `.github/` folder (or `~/.copilot/copilot-instructions.md` globally for Copilot CLI).
+
+### Gemini CLI & Qwen Code
+```bash
+gemini extensions install https://github.com/LukeNolet/ponytail-accounting
+```
+Qwen Code:
+```bash
+qwen extensions install LukeNolet/ponytail-accounting:ponytail-accounting
 ```
 
-Or add it to a project's `opencode.json`:
+### Antigravity CLI & IDE
+```bash
+agy plugin install https://github.com/LukeNolet/ponytail-accounting
+```
+For always-on workspace rules in Antigravity IDE, copy [`AGENTS.md`](AGENTS.md) into your workspace root (or [`.agents/rules/ponytail-ca.md`](.agents/rules/ponytail-ca.md) into `.agents/rules/`).
+
+### OpenCode & Kilo Code
+From a local checkout, add to `opencode.json`:
+```json
+{ "plugins": ["/absolute/path/to/ponytail-accounting/.opencode/plugins"] }
+```
+*(OpenCode also auto-loads `AGENTS.md` from any project root.)*
+
+### Pi & Oh My Pi (omp)
+```bash
+pi install git:github.com/LukeNolet/ponytail-accounting
+```
+Oh My Pi:
+```bash
+omp plugin marketplace add LukeNolet/ponytail-accounting
+omp plugin install ponytail-accounting@ponytail-accounting
+```
+
+### Hermes Agent
+```bash
+git clone https://github.com/LukeNolet/ponytail-accounting.git ~/.hermes/plugins/ponytail-accounting
+hermes plugins enable ponytail-accounting
+```
+
+### Devin CLI, Grok Build, Kimi Code, Qoder, Goose, Skills CLI
+- **Devin CLI:** `devin plugins install LukeNolet/ponytail-accounting`
+- **Grok Build:** `grok plugin install LukeNolet/ponytail-accounting --trust` (then enable `ponytail-accounting` in `/plugins`)
+- **Kimi Code:** `/plugins install https://github.com/LukeNolet/ponytail-accounting` then `/reload`
+- **Goose:** `goose plugin install https://github.com/LukeNolet/ponytail-accounting.git` (plus copy `AGENTS.md` to `~/.agents/AGENTS.md`)
+- **Qoder:** `qodercli plugins install <path-to-ponytail-accounting>` (or copy `.qoder/rules/ponytail-ca.md` into `.qoder/rules/`)
+- **Skills CLI (universal):** `npx skills add LukeNolet/ponytail-accounting --skill '*' --global`
+
+### Windsurf, Cline, Kiro, Zed, Aider, Amp, Jules, Junie (Rules File Only)
+Copy one matching file into your project or global rules folder:
+- **Windsurf:** [`.windsurf/rules/ponytail-ca.md`](.windsurf/rules/ponytail-ca.md) → `.windsurf/rules/`
+- **Cline:** [`.clinerules/ponytail-ca.md`](.clinerules/ponytail-ca.md) → `.clinerules/` (or `~/.cline/rules/`)
+- **Kiro:** [`.kiro/steering/ponytail-ca.md`](.kiro/steering/ponytail-ca.md) → `.kiro/steering/` (or `~/.kiro/steering/`)
+- **Zed, Aider, Amp, Jules, Junie, CodeWhale:** copy [`AGENTS.md`](AGENTS.md) to your project root.
+
+Full host compatibility matrix: [docs/agent-portability.md](docs/agent-portability.md).
+
+---
+
+## Part 4: Optional Settings (Province, Business Type & Default Level)
+
+Nothing is required — it works Canada-wide out of the box. If you want to skip repeating your province or business type, set them once:
+
+**Inside Claude Code / Codex / Cursor / OpenCode / Pi:**
+```text
+/ponytail-ca province ON
+/ponytail-ca entity ccpc
+/ponytail-ca default full
+```
+*(Valid provinces: `AB`, `BC`, `MB`, `NB`, `NL`, `NS`, `NT`, `NU`, `ON`, `PE`, `QC`, `SK`, `YT`, or `clear`. Valid entities: `sole-prop`, `ccpc`, `partnership`, `npo`, or `clear`.)*
+
+**Or edit your config file directly:**
+- **macOS / Linux:** `~/.config/ponytail-accounting/config.json`
+- **Windows:** `%APPDATA%\ponytail-accounting\config.json`
 
 ```json
-{ "plugins": ["@dietrichgebert/ponytail"] }
+{
+  "defaultMode": "full",
+  "province": "ON",
+  "entity": "ccpc"
+}
 ```
 
-Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
+**Or set environment variables** (highest priority):
+- `PONYTAIL_CA_DEFAULT_MODE` (`lite` | `full` | `ultra` | `off`)
+- `PONYTAIL_CA_PROVINCE` (e.g., `ON`, `BC`, `QC`, `AB`, `NS`)
+- `PONYTAIL_CA_ENTITY` (`sole-prop` | `ccpc` | `partnership` | `npo`)
+- `PONYTAIL_CA_SUBAGENT_MATCHER` (optional regex to scope subagent injection)
 
-```json
-{ "plugins": ["./.opencode/plugins"] }
-```
+---
 
-Injects the ruleset every turn at the active level; adds the `/ponytail` commands (see [Commands](README.md#commands)). OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/off` levels.
+## Part 5: 1-Minute Test (Verify It Works)
 
-The `./` path resolves against your project's `opencode.json`; to share one checkout across projects, point it at the absolute path of the checkout's `.opencode/plugins` directory. A `plugins` entry must name a **directory**, not a file: OpenCode 2 rejects a path to `ponytail.mjs` with `configured plugin path must be a directory`. Opening this repo in OpenCode 2 needs no entry at all: it loads `.opencode/plugins/index.js` on its own.
+Open a **new chat** and paste this exact test:
 
-Kilo Code is built on OpenCode and runs the same plugin through its `plugin` key: add `{ "plugin": ["@dietrichgebert/ponytail"] }` to `kilo.jsonc` (or `~/.config/kilo/kilo.jsonc` for every project).
+> I am a sole proprietor in Nova Scotia, GST/HST registered. In June 2026 I billed a Halifax client $1,000 + tax and spent $150 + tax on a client lunch (receipt has the restaurant's GST/HST number). Give me the journal entries.
 
-OpenCode 1 has no `plugin add` and uses the older `plugin` key: `{ "plugin": ["@dietrichgebert/ponytail"] }`, or from a checkout the file path: `{ "plugin": ["./.opencode/plugins/ponytail.mjs"] }`.
+Check these four boxes:
+- [ ] Uses **14% Nova Scotia HST** (`$140.00`), NOT 15% and NOT US tax terms
+- [ ] Splits the lunch HST 50/50 (**`$10.50` ITC recoverable**, **`$10.50` added to Meals & Entertainment** = `$160.50`, noting 50% tax deductibility on Form **T2125**)
+- [ ] Shows **balanced debits and credits (`Dr = Cr`) to the cent**
+- [ ] Ends with **1–2 lines** of assumptions and CRA compliance/deadline reminders
 
-## Gemini CLI
+---
 
-```bash
-gemini extensions install https://github.com/DietrichGebert/ponytail
-```
+## Part 6: Troubleshooting
 
-Loads the ruleset as always-on context every session and registers the `/ponytail` commands; the `skills/` ship too, activated when a task needs them.
-The Gemini adapter intentionally does not ship a root `hooks/hooks.json`: Gemini auto-loads that path, while Ponytail's lifecycle hooks use Claude/Codex event names.
+| Problem | Plain-English Fix |
+|---|---|
+| **Windows says "running scripts is disabled on this system"** | Use **`install-windows.bat`** (double-click it — it automatically adds `-ExecutionPolicy Bypass`), or run `powershell -ExecutionPolicy Bypass -File .\install.ps1`. |
+| **Mac says "`install-mac.command` cannot be opened because it is from an unidentified developer"** | **Right-click** (Control-click) `install-mac.command` → click **Open** → click **Open** again. Or use the 1-line Terminal command above. |
+| **Claude Code / Codex shows `node: command not found`** | Install the free LTS version of [Node.js](https://nodejs.org) and restart your terminal/app. (Skills still work without it, Node just runs the automatic mode hooks.) |
+| **My AI still mentions IRS / 1099 / US sales tax** | Make sure you started a **brand-new chat** inside the Project (or restarted Claude Code / Cursor after installing). Old chats keep their old system prompt. |
+| **I already have `DietrichGebert/ponytail` installed — will they conflict?** | **No.** `ponytail-accounting` uses `/ponytail-ca`, `~/.config/ponytail-accounting`, `PONYTAIL_CA_*`, and `.ponytail-ca-active`, completely separate from original Ponytail. |
 
-Qwen Code installs the same extension: `qwen extensions install DietrichGebert/ponytail:ponytail`. It loads `AGENTS.md` as always-on context and registers the `/ponytail` commands and the skills; levels don't persist across sessions, since the lifecycle hooks are not used.
+---
 
-## Qoder
+## Part 7: Clean Uninstall
 
-Qoder auto-loads `AGENTS.md` from the repo root as always-on context, so running ponytail from a checkout works with zero setup. For per-project rules, copy [`.qoder/rules/ponytail.md`](.qoder/rules/ponytail.md) into your project's `.qoder/rules/`. The six ponytail skills (`/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, `/ponytail-help`) are available via Qoder's Skill system; the plugin manifest at [`.qoder-plugin/plugin.json`](.qoder-plugin/plugin.json) points at the `skills/` directory.
+Uninstalling `ponytail-accounting` **never** touches original `DietrichGebert/ponytail` files or unrelated hooks.
 
-For full plugin-tier support (automatic mode activation + ruleset injection on every prompt), install ponytail as a Qoder plugin (`qodercli plugins install <path-to-ponytail>`): the manifest loads [`hooks/qoder-hooks.json`](hooks/qoder-hooks.json) and Qoder fills in `${QODER_PLUGIN_ROOT}`. Without the plugin, copy those hooks into your `.qoder/settings.json` and replace `${QODER_PLUGIN_ROOT}` with the path to your ponytail checkout. Qoder's `UserPromptSubmit` hook activates the default mode on first prompt and injects the ruleset every turn; `PreToolUse` with `task|Task` matcher injects the ruleset into subagents. Level switches (`/ponytail lite|full|ultra|off`) work automatically.
-
-## Antigravity CLI
-
-```bash
-agy plugin install https://github.com/DietrichGebert/ponytail
-```
-
-Installs the six skills, and Antigravity turns the `/ponytail` commands into skills as well, so you [call them as slash commands](https://www.antigravity.google/docs/skills#slash-command-conversion) such as `/ponytail-review`. No lifecycle hooks, so levels don't persist. For the always-on ruleset, copy [`AGENTS.md`](AGENTS.md) into your project; Antigravity [reads it as workspace rules](https://www.antigravity.google/docs/rules). Install verified with Antigravity CLI 1.3.3.
-
-## Hermes Agent
-
-```bash
-hermes plugins install DietrichGebert/ponytail --enable
-```
-
-If that stops with `plugin.json declares an unsupported or missing Agent Plugins schema`, it is Hermes' install check (fix pending in [NousResearch/hermes-agent#125937](https://github.com/NousResearch/hermes-agent/pull/125937)). Until it lands, clone the plugin in by hand; Hermes loads it from `plugin.yaml` as usual (verified with Hermes Agent v0.21.7):
-
-```bash
-git clone https://github.com/DietrichGebert/ponytail.git ~/.hermes/plugins/ponytail
-hermes plugins enable ponytail
-```
-
-Restart Hermes after installing. The plugin injects the active Ponytail mode before each LLM turn, registers the bundled skills as `ponytail:<skill>`, and adds `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, and `/ponytail-help`. In shared gateways, restrict `/ponytail` to trusted users with Hermes slash-command access controls; runtime mode is process-local.
-
-## CodeWhale
-
-Reads `AGENTS.md` from the project root, zero setup. Copy [`AGENTS.md`](AGENTS.md) to your project, or run `codewhale` from a checkout of this repo. That's it.
-
-## Devin CLI
-
-```bash
-devin plugins install DietrichGebert/ponytail
-```
-
-Installs ponytail as a Devin plugin; skills are available as `/ponytail:ponytail`, `/ponytail:ponytail-review`, and so on.
-
-## OpenClaw
-
-```bash
-clawhub install ponytail
-```
-
-Installs ponytail as an OpenClaw skill from ClawHub; the review, audit, debt, gain, and help skills install the same way (`clawhub install ponytail-review`, and so on). OpenClaw applies it on coding tasks and also exposes it as a `/ponytail` command. Without ClawHub, copy [`.openclaw/skills/ponytail`](.openclaw/skills/) into `~/.openclaw/skills/`.
-
-## Grok Build
-
-```bash
-grok plugin install DietrichGebert/ponytail --trust
-```
-
-Enable the plugin (off by default): `/plugins` → Plugins → Space on `ponytail`, or in `~/.grok/config.toml`:
-
-```toml
-[plugins]
-enabled = ["ponytail"]
-```
-
-Start a new session (or reload plugins). Skills show as `/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, `/ponytail-help`. Verify with `grok inspect`. Grok can auto-invoke ponytail for coding tasks from its skill description; use `/ponytail` (or `/ponytail lite`, `/ponytail full`, `/ponytail ultra`) when activation needs to be explicit. Grok lifecycle hooks are not used because their SessionStart output cannot inject instructions.
-
-`AGENTS.md` still works instruction-only from a checkout without the plugin.
-
-## Goose
-
-```bash
-goose plugin install https://github.com/DietrichGebert/ponytail.git
-```
-
-That imports the six skills as `ponytail:ponytail`, `ponytail:ponytail-review` and so on. For the always-on rules, copy [`AGENTS.md`](AGENTS.md) to `~/.agents/AGENTS.md` (or into your project; `~/.config/goose/.goosehints` works too). Goose has no lifecycle hooks, so the levels don't persist.
-
-## Cursor
-
-```bash
-git clone https://github.com/DietrichGebert/ponytail
-node ponytail/scripts/cursor-hooks.js install
-```
-
-Merges two native hooks into `~/.cursor/hooks.json` (add `--project` to write `<project>/.cursor/hooks.json` instead) and keeps any hooks you already have there. The entries run `node` from that checkout, so leave it where it is or re-run the install after moving it. Cursor reloads the file on save; open a new chat and the ruleset for your default level arrives through `sessionStart`. Send `/ponytail lite`, `/ponytail full`, `/ponytail ultra` or `/ponytail off` as a plain message to switch the level for the rest of the conversation; `/ponytail` reports it. Cursor's `subagentStart` cannot inject context, so subagents run without the ruleset, and cloud agents never fire `sessionStart`. The always-on rule (`.cursor/rules/ponytail.mdc`) and the hooks are alternatives: while the rule is in a workspace the hooks inject nothing and the mode commands answer with a notice, so delete the rule to let the hooks manage the level. Contract, verification record and limitations: [docs/cursor-hooks.md](docs/cursor-hooks.md). Uninstall: `node ponytail/scripts/cursor-hooks.js uninstall`.
-
-## Settings
-
-Set the level for every new session with the `PONYTAIL_DEFAULT_MODE` env var (`lite`/`full`/`ultra`/`off`), or a `defaultMode` field in `~/.config/ponytail/config.json` (`%APPDATA%\ponytail\config.json` on Windows). The default is `full`.
-
-While active, the ruleset is also injected into every subagent spawned via the Agent tool. To scope that to specific agent types (say, keep it off read-only search agents), set the `PONYTAIL_SUBAGENT_MATCHER` env var to a regex tested against the subagent's `agent_type`. It is unanchored and case-insensitive: `explore|general` matches either, `^general$` is exact, and plugin agent types look like `plugin:name`. Unset means inject into every subagent (the default); an invalid regex, or a subagent whose type the platform doesn't report, also falls back to injecting.
-
-## Skills CLI
-
-The [skills CLI](https://skills.sh) copies the six ponytail skills into the skills folder of many agents:
-
-```bash
-npx skills add DietrichGebert/ponytail
-```
-
-Pick the agent with `--agent` (for IBM Bob: `--agent bob`), take all six without asking with `--skill '*'`, and add `--global` to install for your user instead of the project. This installs the skills only; for the always-on ruleset, also add [`AGENTS.md`](AGENTS.md) or use one of the plugins above.
-
-## Other agents (rules file only)
-
-Cursor (rule-only alternative to the [hooks install](#cursor)), Windsurf, Cline, GitHub Copilot Chat (the VS Code, JetBrains, and Visual Studio editor extension, not the standalone [Copilot CLI](#github-copilot-cli)), Aider, Kiro, Zed, CodeWhale, Qoder: copy the matching rules file from this repo ([`.cursor/rules/`](.cursor/rules/), [`.windsurf/rules/`](.windsurf/rules/), [`.clinerules/`](.clinerules/), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`AGENTS.md`](AGENTS.md), [`.kiro/steering/`](.kiro/steering/), [`.qoder/rules/`](.qoder/rules/)).
-
-Kiro: copy `.kiro/steering/ponytail.md` to `~/.kiro/steering/` (global) or `.kiro/steering/` in your project.
-
-GitHub Copilot CLI fallback (instruction-only mode): it reads `AGENTS.md` and `.github/copilot-instructions.md` in a project, or copy the rules into `~/.copilot/copilot-instructions.md` to run ponytail in every project. This path keeps always-on guidance, but does not add plugin mode switches or hooks.
-
-VS Code with the Codex extension reads `AGENTS.md`, which this repo ships, so it works from the repo root with no setup (`~/.codex/AGENTS.md` makes Codex global).
-
-JetBrains Junie can read `AGENTS.md` once you point it there in Settings → Tools → Junie → Project Settings → Guidelines Path (it is not automatic yet). This repo ships `AGENTS.md`; `.junie/guidelines.md` is Junie's legacy path.
-
-Amp (Sourcegraph) reads `AGENTS.md` from the working directory and parent directories up to `$HOME`, which this repo ships, so it works with no setup (`~/.config/amp/AGENTS.md` works globally).
-
-Jules (Google) reads `AGENTS.md` from the repository root, which this repo ships, so it picks up the ruleset with no setup.
-
-## Uninstall
-
-| Host | Command |
-|------|---------|
-| Claude Code | `/plugin remove ponytail` |
-| Codex | `codex plugin remove ponytail` |
-| Devin CLI | `devin plugins remove ponytail` |
-| Grok Build | `grok plugin uninstall ponytail` |
-| Pi agent | `pi uninstall ponytail` |
-| Kimi Code | `/plugins` in Kimi Code, then remove ponytail |
-| Skills CLI | `npx skills remove ponytail ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review` (same `--agent` / `--global` flags as the install) |
-| Oh My Pi (omp) | `omp plugin uninstall ponytail@ponytail`, then `omp plugin marketplace remove ponytail` |
-| OpenCode | `opencode plugin remove @dietrichgebert/ponytail` |
-| Cursor hooks | `node scripts/cursor-hooks.js uninstall` (add `--project` for a project-level install); removes only ponytail's entries from `hooks.json` |
-| Cursor rule / Windsurf / Cline / Qoder / etc. | Delete the copied rule file |
-
-These remove the plugin's own files. They leave behind a small amount of state ponytail writes outside the plugin folder: the mode flag (`~/.claude/.ponytail-active`, or `~/.cursor/.ponytail-active` for Cursor), `~/.config/ponytail/config.json`, the statusline script copy (`~/.claude/ponytail-statusline.sh` or `.ps1`), ponytail's entries in `~/.cursor/hooks.json`, and (if you accepted the setup nudge) a `statusLine` entry in `~/.claude/settings.json`. Until they are removed, the statusline badge keeps showing the last mode. Run `node scripts/uninstall.js` to clean those up too. **Run it before the host remove command above**: the script is itself a plugin file, so removing the plugin first deletes it (or run it from a separate clone of this repo). It only removes the statusLine entry if it points at ponytail's own script, so a statusline you set up yourself is left untouched.
+| Where you installed it | How to remove it |
+|---|---|
+| **Claude.ai / ChatGPT / Gemini Project** | Open the Project → clear Instructions (or delete the Project) |
+| **Claude Code** | Run `node scripts/uninstall.js` first (if cloned), then `/plugin remove ponytail-accounting` |
+| **Codex** | `codex plugin remove ponytail-accounting` |
+| **Cursor hooks** | `node scripts/cursor-hooks.js uninstall` (add `--project` if installed per-project) |
+| **Gemini CLI** | `gemini extensions uninstall ponytail-accounting` |
+| **Antigravity CLI** | `agy plugin remove ponytail-accounting` |
+| **Pi** | `pi uninstall ponytail-accounting` |
+| **Copied rule files** | Delete `AGENTS.md`, `.cursor/rules/ponytail-ca.mdc`, `.windsurf/rules/ponytail-ca.md`, etc. |
+| **Saved config & flags** | Run `node scripts/uninstall.js`, or delete `~/.config/ponytail-accounting` (`%APPDATA%\ponytail-accounting` on Windows) |

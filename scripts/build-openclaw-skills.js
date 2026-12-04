@@ -1,28 +1,21 @@
 #!/usr/bin/env node
 // Generate the OpenClaw / ClawHub skill package (.openclaw/skills/) from the
-// canonical skills/. OpenClaw skills are SKILL.md (frontmatter + body), the same
-// format ponytail already uses, with one difference: `description` must be a
-// single line under 160 chars. The canonical descriptions are long (tuned for
-// Claude's skill picker), so each ships a short one here. The body is copied
-// verbatim from skills/<name>/SKILL.md so the ruleset never drifts; only the
-// frontmatter is rewritten.
-//
-// Run:  node scripts/build-openclaw-skills.js
-// tests/openclaw-skills.test.js fails if the committed copies are stale.
+// canonical skills/. Each OpenClaw SKILL.md requires a single-line description
+// under 160 chars; the body is copied verbatim from skills/<name>/SKILL.md.
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const HOMEPAGE = 'https://github.com/DietrichGebert/ponytail';
+const HOMEPAGE = 'https://github.com/LukeNolet/ponytail-accounting';
 
 const DESCRIPTIONS = {
-  'ponytail': 'Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read.',
-  'ponytail-review': 'Quality review of a diff: bugs, security, real load, missing tests, speed, and what to delete. Each finding says what goes wrong and how to fix it.',
-  'ponytail-audit': 'Quality audit of the whole repo: bugs, security, real load, missing tests, speed, and what to delete. Most important first.',
-  'ponytail-debt': 'Harvest every shortcut: comment into one debt ledger, so deferrals get tracked instead of forgotten. One-shot report.',
-  'ponytail-gain': 'Show ponytail measured impact as a scoreboard: less code, less cost, more speed, from the agentic benchmark averages. One-shot display.',
-  'ponytail-help': "Quick reference for ponytail's modes, skills, and commands. One-shot display.",
+  'ponytail-ca': 'Senior Canadian CPA & bookkeeper mode: balanced entries to the cent, CRA/Revenu Quebec accuracy, zero US tax bleed, plain-English risk notes.',
+  'ponytail-ca-review': 'Canadian CPA quality review of an entry, GST/HST return, payroll run, reconciliation, spreadsheet, or script. Plain-English findings, edits nothing.',
+  'ponytail-ca-audit': 'Full-books and CRA audit-readiness scan of a client folder, trial balance, or workspace, ranked most urgent first. One-shot report.',
+  'ponytail-ca-open': 'Harvest VERIFY:, ADJUST:, MISSING:, CRA:, and shortcut: accounting markers into one working-paper Open Items Ledger. One-shot report.',
+  'ponytail-ca-rates': '2026 Canadian GST/HST/PST/QST rates, CPP/CPP2/EI/QPP/QPIP maximums, CRA deadlines, and compliance limits cheat sheet. One-shot display.',
+  'ponytail-ca-help': 'Quick reference for ponytail-accounting levels, commands, and province/entity configuration. One-shot display.',
 };
 
 const NAMES = Object.keys(DESCRIPTIONS);
@@ -54,7 +47,7 @@ if (require.main === module) {
   for (const name of NAMES) {
     const p = outPath(name);
     fs.mkdirSync(path.dirname(p), { recursive: true });
-    fs.writeFileSync(p, render(name));
+    fs.writeFileSync(p, render(name), 'utf8');
     console.log('wrote', path.relative(ROOT, p).replace(/\\/g, '/'));
   }
 }

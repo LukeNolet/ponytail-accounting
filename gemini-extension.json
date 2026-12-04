@@ -1,6 +1,6 @@
 {
-  "name": "ponytail",
-  "version": "5.3.3",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "name": "ponytail-accounting",
+  "version": "1.0.0",
+  "description": "Senior Canadian CPA & bookkeeper mode. Balanced entries to the cent, CRA and Revenu Québec compliance (GST/HST/PST/QST, payroll, T1/T2), zero US tax bleed.",
   "contextFileName": "AGENTS.md"
 }

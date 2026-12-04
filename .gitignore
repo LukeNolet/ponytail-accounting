@@ -1,30 +1,14 @@
-# Secrets, never commit API keys
+# Secrets & client data — never commit credentials or private books
 .env
 .env.*
 !.env.example
 
-# Dependencies
+# Dependencies & caches
 node_modules/
-
-# promptfoo eval artifacts
-.promptfoo/
-benchmarks/output*
-
-# Python
 __pycache__/
+*.pyc
 
-# one-off social/announcement art, not repo content
-announce-*.png
-changelog-*.png
-ponytail-*.gif
-
-# Claude Code local settings (machine-specific permission grants)
+# Local settings & installer backups
 .claude/settings.local.json
-
-# agentic benchmark workspaces (agent output, kept locally for inspection)
-benchmarks/agentic/runs/
-benchmarks/agentic/fixtures/
-
-# Claude Code writes these when it loads the band's hooks module from this folder
-.claude-plugin/types/
-/tsconfig.json
+*.bak.*
+ponytail-accounting-prompt.txt

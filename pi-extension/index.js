@@ -4,28 +4,40 @@ const require = createRequire(import.meta.url);
 const {
   DEFAULT_MODE,
   RUNTIME_MODES,
+  PROVINCE_NAMES,
+  ENTITY_LABELS,
   getDefaultMode,
+  getDefaultProvince,
+  getDefaultEntity,
   getQuietStartup,
   getHideStatus,
   normalizeMode,
   normalizePersistedMode,
   isDeactivationCommand,
   writeDefaultMode,
-} = require("../hooks/ponytail-config.js");
-const { getPonytailInstructions, filterSkillBodyForMode } = require("../hooks/ponytail-instructions.js");
+  writeDefaultProvince,
+  writeDefaultEntity,
+} = require("../hooks/ponytail-ca-config.js");
+const { getPonytailInstructions, filterSkillBodyForMode } = require("../hooks/ponytail-ca-instructions.js");
 
-export { filterSkillBodyForMode };
+export { filterSkillBodyForMode, writeDefaultMode, writeDefaultProvince, writeDefaultEntity };
 export const readDefaultMode = getDefaultMode;
 export const readQuietStartup = getQuietStartup;
 
 const RUNTIME_MODE_LIST = RUNTIME_MODES.join("|");
-const PONYTAIL_COMMAND_DESCRIPTION = `Set mode: ${RUNTIME_MODE_LIST}. Commands: status, default <mode>`;
+const COMMAND_DESCRIPTION = `Set Canadian accounting mode: ${RUNTIME_MODE_LIST}. Commands: status, default <mode>, province <XX|clear>, entity <sole-prop|ccpc|partnership|npo|clear>`;
 
-// Every item is a complete command: pi submits on Enter, so a bare "default" would run without a mode.
-// Values only: per-level descriptions would be a second copy of the Levels table in SKILL.md.
 export function completePonytailArgs(prefix) {
   const typed = String(prefix || "").trimStart();
-  const values = [...RUNTIME_MODES, "status", ...RUNTIME_MODES.map((m) => `default ${m}`)].filter((v) => v.startsWith(typed));
+  const values = [
+    ...RUNTIME_MODES,
+    "status",
+    ...RUNTIME_MODES.map((m) => `default ${m}`),
+    ...Object.keys(PROVINCE_NAMES).map((p) => `province ${p}`),
+    "province clear",
+    ...Object.keys(ENTITY_LABELS).map((e) => `entity ${e}`),
+    "entity clear",
+  ].filter((v) => v.toLowerCase().startsWith(typed.toLowerCase()));
   return values.length ? values.map((value) => ({ value, label: value })) : null;
 }
 
@@ -35,7 +47,7 @@ export function resolveSessionMode(entries, fallbackMode = DEFAULT_MODE) {
 
   for (let i = entries.length - 1; i >= 0; i -= 1) {
     const entry = entries[i];
-    if (entry?.type !== "custom" || entry?.customType !== "ponytail-mode") continue;
+    if (entry?.type !== "custom" || entry?.customType !== "ponytail-ca-mode") continue;
 
     const mode = normalizePersistedMode(entry?.data?.mode);
     if (mode) return mode;
@@ -46,56 +58,61 @@ export function resolveSessionMode(entries, fallbackMode = DEFAULT_MODE) {
 
 export function parsePonytailCommand(text, defaultMode = DEFAULT_MODE, currentMode = null) {
   const fallback = normalizePersistedMode(defaultMode) || DEFAULT_MODE;
-  const normalizedText = String(text || "").trim().toLowerCase();
+  const trimmed = String(text || "").trim();
+  const normalizedText = trimmed.toLowerCase();
 
   if (!normalizedText) {
-    // Bare /ponytail switches ponytail on, or reports the level when it already is (#639).
     if (currentMode && currentMode !== "off") return { type: "status" };
     return { type: "set-mode", mode: fallback === "off" ? "full" : fallback };
   }
 
-  const [primary, secondary] = normalizedText.split(/\s+/);
+  const parts = trimmed.split(/\s+/);
+  const primary = parts[0].toLowerCase();
+  const rest = parts.slice(1).join(" ");
 
   if (primary === "status") return { type: "status" };
 
   if (primary === "default") {
-    // ponytail: a default must be a runtime level; review is session-only (#377).
-    const mode = normalizeMode(secondary);
+    const mode = normalizeMode(rest);
     return mode ? { type: "set-default", mode } : { type: "invalid", reason: "invalid-default-mode" };
+  }
+
+  if (primary === "province") {
+    return rest ? { type: "set-province", value: rest } : { type: "invalid", reason: "missing-province" };
+  }
+
+  if (primary === "entity") {
+    return rest ? { type: "set-entity", value: rest } : { type: "invalid", reason: "missing-entity" };
   }
 
   const mode = normalizeMode(primary);
   return mode ? { type: "set-mode", mode } : { type: "invalid", reason: "invalid-mode", mode: primary };
 }
 
-export { writeDefaultMode };
-
-export default function ponytailExtension(pi) {
+export default function ponytailAccountingExtension(pi) {
   let currentMode = DEFAULT_MODE;
   let configuredDefaultMode = getDefaultMode();
   let hideStatus = getHideStatus();
   let isActive = false;
   let lastCtx = null;
 
-  // -- Status bar --
   function syncStatus(ctx) {
     if (ctx) lastCtx = ctx;
     const c = ctx || lastCtx;
-    // ponytail: hide the indicator but keep the ruleset active (#324).
     if (hideStatus) return;
     if (!c?.ui?.setStatus) return;
-    // ponytail: try/catch guards against pi-web theme proxy throwing before initTheme
     let theme;
     try { theme = c.ui.theme; if (!theme?.fg) return; } catch { return; }
     if (currentMode === "off") {
-      c.ui.setStatus("ponytail", undefined);
+      c.ui.setStatus("ponytail-ca", undefined);
       return;
     }
-    const levelIcons = { lite: "🌿", full: "⚡", ultra: "🔥" };
+    const levelIcons = { lite: "🍁", full: "📊", ultra: "🔎" };
     const icon = levelIcons[currentMode] || "";
-    const label = currentMode.toUpperCase();
+    const prov = getDefaultProvince();
+    const label = currentMode.toUpperCase() + (prov ? `/${prov}` : "");
     const indicator = isActive ? theme.fg("accent", "●") : theme.fg("dim", "○");
-    c.ui.setStatus("ponytail", indicator + " 🐴 " + theme.fg("muted", "ponytail: ") + theme.fg("text", icon + " " + label));
+    c.ui.setStatus("ponytail-ca", indicator + " 🍁 " + theme.fg("muted", "ponytail-ca: ") + theme.fg("text", icon + " " + label));
   }
 
   const setMode = (mode, ctx) => {
@@ -103,18 +120,15 @@ export default function ponytailExtension(pi) {
     if (!normalized) return;
 
     currentMode = normalized;
-    pi.appendEntry("ponytail-mode", { mode: normalized });
+    pi.appendEntry("ponytail-ca-mode", { mode: normalized });
     syncStatus(ctx);
-    ctx?.ui?.notify?.(`Ponytail mode set to ${normalized}.`, "info");
+    ctx?.ui?.notify?.(`Ponytail Accounting (CA) mode set to ${normalized}.`, "info");
   };
 
   const sendAlias = (skillName, args, ctx) => {
     const normalized = String(args || "").trim();
     const message = normalized ? `${skillName} ${normalized}` : skillName;
 
-    // pi.sendUserMessage does not expand skill commands on its own, so without
-    // expandPromptTemplates the alias lands as the literal text
-    // "/skill:ponytail-review" and the skill body never reaches the agent.
     if (ctx?.isIdle?.() === false) {
       pi.sendUserMessage(message, { expandPromptTemplates: true, deliverAs: "followUp" });
       ctx?.ui?.notify?.(`${skillName} queued as follow-up.`, "info");
@@ -124,14 +138,16 @@ export default function ponytailExtension(pi) {
     pi.sendUserMessage(message, { expandPromptTemplates: true });
   };
 
-  pi.registerCommand("ponytail", {
-    description: PONYTAIL_COMMAND_DESCRIPTION,
+  pi.registerCommand("ponytail-ca", {
+    description: COMMAND_DESCRIPTION,
     getArgumentCompletions: (prefix) => completePonytailArgs(prefix),
     handler: async (args, ctx) => {
       const parsed = parsePonytailCommand(args, configuredDefaultMode, currentMode);
 
       if (parsed.type === "status") {
-        ctx?.ui?.notify?.(`Ponytail: current ${currentMode} • default ${configuredDefaultMode}`, "info");
+        const prov = getDefaultProvince() || "all Canada";
+        const ent = getDefaultEntity() || "any";
+        ctx?.ui?.notify?.(`Ponytail-CA: ${currentMode} • default ${configuredDefaultMode} • province ${prov} • entity ${ent}`, "info");
         return;
       }
 
@@ -141,7 +157,7 @@ export default function ponytailExtension(pi) {
           if (written) {
             configuredDefaultMode = getDefaultMode();
             const message = configuredDefaultMode === written
-              ? `Default Ponytail mode set to ${written}.`
+              ? `Default Ponytail-CA mode set to ${written}.`
               : `Saved default ${written}, but env override keeps default at ${configuredDefaultMode}.`;
             ctx?.ui?.notify?.(message, "info");
           }
@@ -151,39 +167,42 @@ export default function ponytailExtension(pi) {
         return;
       }
 
+      if (parsed.type === "set-province") {
+        const saved = writeDefaultProvince(parsed.value);
+        if (saved === null) {
+          ctx?.ui?.notify?.("Unknown Canadian province/territory code.", "warning");
+        } else {
+          syncStatus(ctx);
+          ctx?.ui?.notify?.(saved ? `Default province set to ${saved}.` : "Default province cleared (all of Canada).", "info");
+        }
+        return;
+      }
+
+      if (parsed.type === "set-entity") {
+        const saved = writeDefaultEntity(parsed.value);
+        if (saved === null) {
+          ctx?.ui?.notify?.("Unknown entity. Use sole-prop, ccpc, partnership, npo, or clear.", "warning");
+        } else {
+          ctx?.ui?.notify?.(saved ? `Default entity set to ${saved}.` : "Default entity cleared.", "info");
+        }
+        return;
+      }
+
       if (parsed.type === "set-mode") {
         setMode(parsed.mode, ctx);
         return;
       }
 
-      ctx?.ui?.notify?.("Unknown or unsupported /ponytail mode.", "warning");
+      ctx?.ui?.notify?.("Unknown or unsupported /ponytail-ca argument.", "warning");
     },
   });
 
-  pi.registerCommand("ponytail-review", {
-    description: "Run /skill:ponytail-review",
-    handler: (args, ctx) => sendAlias("/skill:ponytail-review", args, ctx),
-  });
-
-  pi.registerCommand("ponytail-audit", {
-    description: "Run /skill:ponytail-audit",
-    handler: (args, ctx) => sendAlias("/skill:ponytail-audit", args, ctx),
-  });
-
-  pi.registerCommand("ponytail-gain", {
-    description: "Run /skill:ponytail-gain",
-    handler: (args, ctx) => sendAlias("/skill:ponytail-gain", args, ctx),
-  });
-
-  pi.registerCommand("ponytail-debt", {
-    description: "Run /skill:ponytail-debt",
-    handler: (args, ctx) => sendAlias("/skill:ponytail-debt", args, ctx),
-  });
-
-  pi.registerCommand("ponytail-help", {
-    description: "Run /skill:ponytail-help",
-    handler: (args, ctx) => sendAlias("/skill:ponytail-help", args, ctx),
-  });
+  for (const name of ["ponytail-ca-review", "ponytail-ca-audit", "ponytail-ca-open", "ponytail-ca-rates", "ponytail-ca-help"]) {
+    pi.registerCommand(name, {
+      description: `Run /skill:${name}`,
+      handler: (args, ctx) => sendAlias(`/skill:${name}`, args, ctx),
+    });
+  }
 
   pi.on("input", async (event, ctx) => {
     if (event?.source === "extension") return;
@@ -205,12 +224,10 @@ export default function ponytailExtension(pi) {
     hideStatus = getHideStatus();
     restoreSessionMode(ctx);
     if (!getQuietStartup()) {
-      ctx?.ui?.notify?.(`Ponytail loaded: ${currentMode}`, "info");
+      ctx?.ui?.notify?.(`Ponytail Accounting (CA) loaded: ${currentMode}`, "info");
     }
   });
 
-  // Both hosts emit session_tree. Pi re-emits session_start on /new, /resume and
-  // /fork; OMP emits session_switch and session_branch instead.
   for (const eventName of ["session_tree", "session_switch", "session_branch"]) {
     pi.on(eventName, async (_event, ctx) => {
       restoreSessionMode(ctx);
@@ -229,25 +246,18 @@ export default function ponytailExtension(pi) {
 
   pi.on("before_agent_start", async (event) => {
     if (!currentMode || currentMode === "off") {
-      // Clear a stale section when the mode is off so a previous turn does not linger (#953).
-      if (event?.systemPromptOptions?.sections) delete event.systemPromptOptions.sections.ponytail;
+      if (event?.systemPromptOptions?.sections) delete event.systemPromptOptions.sections["ponytail-ca"];
       return;
     }
     const instructions = getPonytailInstructions(currentMode);
-    // Prefer structured sections so Pi can keep the cached prefix when other
-    // extensions change their own section (#953). Fall back to replacement
-    // for older Pi versions without systemPromptOptions.sections.
     const sections = event?.systemPromptOptions?.sections;
     if (sections && typeof sections === "object") {
-      sections.ponytail = instructions;
+      sections["ponytail-ca"] = instructions;
       return;
     }
-    // OMP passes the system prompt as an array of parts; keep it one (#776).
     if (Array.isArray(event?.systemPrompt)) {
       return { systemPrompt: [...event.systemPrompt, instructions] };
     }
-    // Guard a null/undefined event or a missing systemPrompt: don't crash, and
-    // don't prepend the literal string "undefined" to the prompt (#439, #440).
     const base = event?.systemPrompt ? `${event.systemPrompt}\n\n` : "";
     return { systemPrompt: `${base}${instructions}` };
   });

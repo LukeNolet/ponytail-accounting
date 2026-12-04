@@ -3,13 +3,13 @@
   "hooks": {
     "sessionStart": [
       {
-        "command": "node \"PONYTAIL_DIR/hooks/ponytail-activate.js\"",
+        "command": "node \"PONYTAIL_CA_DIR/hooks/ponytail-ca-activate.js\"",
         "timeout": 15
       }
     ],
     "beforeSubmitPrompt": [
       {
-        "command": "node \"PONYTAIL_DIR/hooks/ponytail-mode-tracker.js\"",
+        "command": "node \"PONYTAIL_CA_DIR/hooks/ponytail-ca-mode-tracker.js\"",
         "timeout": 15
       }
     ]

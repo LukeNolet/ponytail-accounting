@@ -1,62 +1,45 @@
 # Agent Portability
 
-Ponytail is an agent-portable skill distribution. The skills in `skills/` hold
-the core behavior; host-specific files are adapters that make that behavior easy
-to load in a given agent.
+Ponytail Accounting (Canada) is an agent-portable skill distribution. The six
+skills in `skills/` hold the canonical Canadian accounting behavior;
+`COPY-PASTE-PROMPT.md` serves non-technical browser/desktop users; host-specific
+files are thin adapters.
 
-## Supported Adapters
+Everything is cleanly namespaced (`ponytail-accounting`, `/ponytail-ca`,
+`PONYTAIL_CA_*`, `~/.config/ponytail-accounting/`) so it can run side-by-side
+with `DietrichGebert/ponytail` with zero collisions.
 
-| Host | Files | Notes |
-|------|-------|-------|
-| Claude Code | `.claude-plugin/plugin.json`, `commands/`, `hooks/claude-codex-hooks.json`, `hooks/` | Full plugin install with session activation, mode tracking, commands, and statusline support. |
-| Codex | `.codex-plugin/plugin.json`, `hooks/claude-codex-hooks.json`, `hooks/`, `skills/` | Plugin install with the same skills plus lifecycle hooks for activation and mode tracking. |
-| Devin CLI | `.devin-plugin/plugin.json`, `skills/` | `devin plugins install DietrichGebert/ponytail` installs ponytail as a Devin plugin; skills are available as `/ponytail:ponytail`, `/ponytail:ponytail-review`, and so on. |
-| CodeBuddy | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `hooks/claude-codex-hooks.json`, `hooks/`, `skills/` | CodeBuddy Code reads the Claude-format manifests when no `.codebuddy-plugin/` exists and expands `${CLAUDE_PLUGIN_ROOT}` in hook commands, so `/plugin marketplace add DietrichGebert/ponytail` + `/plugin install ponytail@ponytail` installs the Claude plugin unchanged. The hooks detect it by `CODEBUDDY_PLUGIN_ROOT`, keep the mode flag in `$CODEBUDDY_CONFIG_DIR` or `~/.codebuddy`, and answer in `hookSpecificOutput` JSON. No subagent injection: CodeBuddy discards `SubagentStart` hook output. Verified with CodeBuddy CLI 2.161.2. |
-| Grok Build | root `plugin.json`, `.grok-plugin/marketplace.json`, `skills/`, `commands/` | `grok plugin install DietrichGebert/ponytail --trust`, then enable. Grok can auto-invoke ponytail from its coding-task skill description; `/ponytail` makes activation explicit. Grok lifecycle hooks are not used because passive hook output cannot inject instructions. |
-| Goose | `plugin.json`, `skills/`, `AGENTS.md` | `goose plugin install https://github.com/DietrichGebert/ponytail.git` clones the repo into `~/.agents/plugins/ponytail/` and imports the six skills as `ponytail:<skill>`. Always-on rules come from `AGENTS.md`: goose reads it from the project (git root down to the working directory) and from `~/.agents/AGENTS.md`, plus `.goosehints` from `~/.config/goose/`. No lifecycle hooks, so no persistent `/ponytail` levels. Verified with Goose 1.53.0. |
-| Muse Code (Meta) | `AGENTS.md`, `skills/` | Muse reads `AGENTS.md` (or `CLAUDE.md`) in the project once the workspace is trusted, and `~/.config/muse/AGENTS.md` for every project. Skills: copy the folders from `skills/` to `~/.agents/skills/`, or run `muse skills install ./skills/<name> --scope user` per skill. Instruction-tier, no `/ponytail` levels or hooks. Verified with Muse Code 1.4.2. |
-| OpenCode | `.opencode/plugins/ponytail.mjs`, `.opencode/command/`, `hooks/`, `skills/` | Server plugin injects the ruleset each turn via `experimental.chat.system.transform` and persists `/ponytail` switches; reuses the shared instruction builder. Installs globally with `opencode plugin add @dietrichgebert/ponytail` (OpenCode writes the `plugins` entry itself), or per project through the `plugins` array in `opencode.json`. |
-| Kilo Code | `.opencode/plugins/ponytail.mjs` (npm), `AGENTS.md` | Kilo is built on OpenCode and runs ponytail's OpenCode plugin unchanged: add `{ "plugin": ["@dietrichgebert/ponytail"] }` to `kilo.jsonc` (project) or `~/.config/kilo/kilo.jsonc` (global). That injects the ruleset every turn, keeps `/ponytail` level switches, and registers `/ponytail-review` and the other commands. Without the plugin, Kilo still loads `AGENTS.md` from the project root or `~/.config/kilo/AGENTS.md` (instruction-tier). Verified with Kilo CLI 7.8.3, which shares its core with the VS Code extension. |
-| pi | `pi-extension/`, `skills/`, `hooks/` | Package extension: injects the ruleset each turn through the shared instruction builder and registers the `/ponytail` commands. |
-| Oh My Pi (omp) | `.claude-plugin/marketplace.json`, `pi-extension/`, `skills/` | Installs through the marketplace and runs the pi extension unchanged (omp reads the `pi` key in `package.json`). Verified with omp 18.6.1: the ruleset arrives every turn and the skills are listed. |
-| Kimi Code | `.kimi-plugin/plugin.json`, `AGENTS.md`, `skills/` | Native Kimi plugin: `systemPromptPath` puts `AGENTS.md` into the system prompt every turn, and the six skills double as slash commands. No hooks. Verified with Kimi Code 2.1.1 over ACP: the ruleset is in the system prompt and `/ponytail-review staged` activates the skill with its target. |
-| Hermes Agent | `plugin.yaml`, `__init__.py`, `skills/` | Native Hermes plugin: injects active mode through `pre_llm_call`, rewrites gateway `/ponytail-*` skill commands into agent prompts, registers `/ponytail` mode switching, and exposes bundled skills as `ponytail:<skill>`. |
-| OpenClaw | `.openclaw/skills/`, `skills/` | `clawhub install ponytail` installs the skill from ClawHub, and the other five install the same way. `.openclaw/skills/` is generated from `skills/` by `node scripts/build-openclaw-skills.js`. |
-| Gemini CLI | `gemini-extension.json`, `AGENTS.md`, `commands/`, `skills/` | Extension manifest points `contextFileName` at `AGENTS.md` for always-on rules, and reuses the existing `commands/*.toml` and `skills/`, which Gemini CLI auto-discovers. The Claude/Codex hook map is not placed at Gemini's auto-discovered `hooks/hooks.json` path. |
-| Qwen Code | `gemini-extension.json`, `AGENTS.md`, `commands/`, `skills/` | `qwen extensions install DietrichGebert/ponytail:ponytail` installs through Qwen's Gemini CLI compatibility: `AGENTS.md` becomes always-on context, the six `/ponytail` commands are migrated, and the six skills are registered. The Claude/Codex lifecycle hooks are not used, so levels don't persist. Verified with Qwen Code 0.24.7 and ponytail 4.11.0 (needs 4.11.0 or later, see #1021). |
-| Cursor | `hooks/cursor-hooks.json`, `scripts/cursor-hooks.js`, `hooks/`, `.cursor/rules/ponytail.mdc` | Native hooks: `node scripts/cursor-hooks.js install` merges `sessionStart` (default-level ruleset via `additional_context`) and `beforeSubmitPrompt` (`/ponytail` level tracking, new-level ruleset via `additional_context`) into `~/.cursor/hooks.json`, or `.cursor/hooks.json` with `--project`, keeping unrelated hooks. No subagent injection (Cursor's `subagentStart` takes only `permission`/`user_message`) and no `sessionStart` in cloud agents. `.cursor/rules/ponytail.mdc` stays the instruction-only alternative; while that rule is in a workspace the hooks inject only a notice. Contract and verification record: [cursor-hooks.md](cursor-hooks.md). |
-| Windsurf | `.windsurf/rules/ponytail.md` | Project rule. |
-| Cline (extension and CLI) | `.clinerules/ponytail.md`, `skills/`, `AGENTS.md` | Copy `.clinerules/ponytail.md` into a project's `.clinerules/`, or into `~/.cline/rules/` (or `~/Documents/Cline/Rules/`) for every project; Cline also reads `AGENTS.md` from the project root. `cline skill add DietrichGebert/ponytail` installs the six skills into `.agents/skills/`. Instruction-tier, no `/ponytail` levels or hooks. Rules and skills verified with Cline CLI 3.0.68. |
-| GitHub Copilot | `.github/copilot-instructions.md` | Repository instruction file. |
-| GitHub Copilot CLI | `.github/plugin/`, `AGENTS.md`, `.github/copilot-instructions.md`, `~/.copilot/copilot-instructions.md` | Plugin-supported (`copilot plugin marketplace add DietrichGebert/ponytail` + `copilot plugin install ponytail@ponytail`). Fallback instruction mode remains: per-project from `AGENTS.md` or `.github/copilot-instructions.md`, or globally from `~/.copilot/copilot-instructions.md` (instruction-tier, no `/ponytail` levels or hooks). |
-| Antigravity (IDE) | `AGENTS.md` | Reads `AGENTS.md` at the repo root as always-on rules (like `.cursorrules`/`CLAUDE.md`); `.agents/rules/` also works for workspace rules. Instruction-tier. |
-| Antigravity CLI | `plugin.json`, `skills/`, `commands/`, `AGENTS.md` | `agy plugin install https://github.com/DietrichGebert/ponytail` installs the six skills and converts the six `commands/` into skills too, called as slash commands. No lifecycle hooks, so no persistent `/ponytail` levels. `AGENTS.md` in the project gives the always-on ruleset. Install verified with Antigravity CLI 1.3.3. |
-| CodeWhale | `AGENTS.md` | Reads `AGENTS.md` from the repo root as project instructions; also reads `CLAUDE.md` and `.claude/instructions.md` as fallbacks. Instruction-tier. |
-| VS Code + Codex extension | `AGENTS.md` | The Codex extension reads `AGENTS.md` (repo root, or `~/.codex/AGENTS.md` globally). Instruction-tier; the full Codex plugin row above adds `/ponytail` levels and hooks. |
-| JetBrains Junie | `AGENTS.md` | Junie reads `AGENTS.md` once you point it there in Settings → Tools → Junie → Project Settings → Guidelines Path (not automatic yet); this repo ships `AGENTS.md`, and `.junie/guidelines.md` is Junie's legacy path. Instruction-tier. |
-| Amp (Sourcegraph) | `AGENTS.md` | Amp reads `AGENTS.md` from the working directory and parent directories up to `$HOME` (plus global config like `~/.config/amp/AGENTS.md`); falls back to `AGENT.md`/`CLAUDE.md`. Instruction-tier. |
-| Factory Droid | `AGENTS.md`, `skills/` | Droid reads `AGENTS.md` from the working directory up to the git root (also inside `.factory/` and `.agents/` there) and globally from `~/.factory/AGENTS.md`. It loads `SKILL.md` skills from `.factory/skills/` or `~/.factory/skills/`, so copy the folders from `skills/` there for review, audit and the other skills. Instruction-tier, no `/ponytail` levels or hooks. |
-| Command Code | `skills/`, `AGENTS.md` | `cmd skills add https://github.com/DietrichGebert/ponytail` installs the six skills into `.commandcode/skills/` (add `--global` for `~/.commandcode/skills/`); `.agents/skills/` is auto-discovered too. Reads `AGENTS.md` as project memory every session. Instruction-tier, no `/ponytail` levels or hooks. |
-| Freebuff CLI | `AGENTS.md`, `skills/` | Freebuff puts the project-root `AGENTS.md` (or `CLAUDE.md` if there is none) into every session as project instructions, and reads `~/.agents.md` globally. It loads `SKILL.md` skills from `.agents/skills/` or `.claude/skills/` in the project and from `~/.agents/skills/` or `~/.claude/skills/` globally, so copy the folders from `skills/` there for review, audit and the other skills. Instruction-tier, no `/ponytail` levels or hooks. |
-| DeepSeek Harness (dsh) | `AGENTS.md`, `skills/` | DSH loads `AGENTS.md` (or `CLAUDE.md`) from the project root down to the working directory, plus `~/.dsh/AGENTS.md` (`$DSH_HOME`) for every project, into the first request of each session. It loads `SKILL.md` skills from `~/.agents/skills/`, so copy the folders from `skills/` there for review, audit and the other skills. Instruction-tier, no `/ponytail` levels or hooks. Verified with dsh 0.2.0-rc.2. |
-| Jules (Google) | `AGENTS.md` | Jules automatically reads `AGENTS.md` from the repository root. Instruction-tier. |
-| Kiro | `.kiro/steering/ponytail.md` | Steering rule; copy globally or into a project. |
-| Qoder | `.qoder/rules/ponytail.md`, `.qoder-plugin/plugin.json`, `hooks/qoder-hooks.json`, `skills/`, `AGENTS.md` | Qoder auto-loads `AGENTS.md` as always-on context; `.qoder/rules/ponytail.md` provides per-project rules; the plugin manifest points at `skills/` for the six ponytail skills (invoked as `/ponytail`, `/ponytail-review`, etc. via the Skill system). Full plugin-tier: `hooks/qoder-hooks.json` template registers `UserPromptSubmit` (mode activation + ruleset injection) and `PreToolUse` with `task|Task` matcher (subagent injection). Instruction-tier works from repo root with zero setup via `AGENTS.md`. |
-| Zed | `AGENTS.md` | Auto-includes `AGENTS.md` from the worktree root as one of its default rule files for the Agent Panel. Instruction-tier. |
-| Generic agents | `AGENTS.md` or `skills/*/SKILL.md` | Copy the compact rule file or load the skill files directly. |
+## Supported Hosts
 
-## Adapter Rule
-
-Keep adapters thin. When a host supports skills or hooks, point it at the
-existing `skills/` and `hooks/` files. When a host only supports project
-instructions, keep its copied rule text aligned with `AGENTS.md`.
+| Host | Files | Tier / Notes |
+|------|-------|--------------|
+| Claude Desktop / Claude.ai | `COPY-PASTE-PROMPT.md` | Zero-terminal copy-paste into Projects or Profile Preferences. |
+| ChatGPT / Gemini / M365 Copilot | `COPY-PASTE-PROMPT.md` (or `AGENTS.md`) | Zero-terminal copy-paste into Projects, Custom Instructions, Gems, or Agents. |
+| Claude Code & CodeBuddy | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `hooks/claude-codex-hooks.json`, `hooks/`, `skills/` | Full plugin install with session activation, `/ponytail-ca` level/province/entity tracking, subagent injection, and statusline badge (`[PONYTAIL-CA]`). |
+| Codex (CLI & Desktop) | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `hooks/claude-codex-hooks.json`, `hooks/`, `skills/` | Full plugin install with lifecycle hooks and `$ponytail-accounting:ponytail-ca*` skills. |
+| GitHub Copilot CLI | `.github/plugin/`, `hooks/copilot-hooks.json`, `commands/`, `skills/` | Native plugin with session hooks and slash commands. |
+| GitHub Copilot Chat (IDE) | `.github/copilot-instructions.md` | Always-on workspace rules. |
+| Cursor | `hooks/cursor-hooks.json`, `scripts/cursor-hooks.js`, `.cursor/rules/ponytail-ca.mdc`, `skills/` | Native hooks (with `/ponytail-ca` switching) or zero-Node always-on rule file. |
+| Gemini CLI & Qwen Code | `gemini-extension.json`, `AGENTS.md`, `commands/`, `skills/` | Always-on context via `AGENTS.md` + all 6 `/ponytail-ca*` commands and skills. |
+| Antigravity CLI & IDE | `plugin.json`, `skills/`, `commands/`, `AGENTS.md`, `.agents/rules/ponytail-ca.md` | Plugin installs skills + slash commands; `AGENTS.md` / `.agents/rules/ponytail-ca.md` gives always-on rules. |
+| OpenCode & Kilo Code | `.opencode/plugins/ponytail-ca.mjs`, `.opencode/plugins/index.js`, `.opencode/command/`, `hooks/`, `skills/` | Server plugin (V1 & V2) injects ruleset every turn and persists `/ponytail-ca` mode/province/entity. |
+| Pi & Oh My Pi (omp) | `pi-extension/index.js`, `package.json`, `skills/` | Native extension with status indicator, completions, and `/ponytail-ca*` commands. |
+| Hermes Agent | `plugin.yaml`, `__init__.py`, `after-install.md`, `skills/` | Native Python plugin with `pre_llm_call` injection and gateway slash-command rewriting. |
+| Qoder | `.qoder-plugin/plugin.json`, `.qoder/rules/ponytail-ca.md`, `hooks/qoder-hooks.json`, `skills/` | Plugin hooks + per-project rules. |
+| Devin CLI | `.devin-plugin/plugin.json`, `skills/` | Plugin install exposing `/ponytail-accounting:ponytail-ca*`. |
+| Grok Build | `plugin.json`, `.grok-plugin/marketplace.json`, `skills/`, `commands/` | Plugin install exposing `/ponytail-ca*`. |
+| Kimi Code | `.kimi-plugin/plugin.json`, `AGENTS.md`, `skills/` | Native plugin loading `AGENTS.md` into the system prompt every turn + 6 skills. |
+| OpenClaw | `.openclaw/skills/`, `scripts/build-openclaw-skills.js` | Generated single-line-description skills matching `skills/`. |
+| Windsurf / Cline / Kiro | `.windsurf/rules/ponytail-ca.md`, `.clinerules/ponytail-ca.md`, `.kiro/steering/ponytail-ca.md` | Always-on rules synced with `AGENTS.md`. |
+| Zed / Aider / Goose / Amp / Jules / Junie | `AGENTS.md`, `skills/` | Standard `AGENTS.md` always-on instruction file. |
 
 ## Portable Behavior
 
-- `skills/ponytail/SKILL.md`: lazy senior dev mode
-- `skills/ponytail-review/SKILL.md`: quality review of a diff
-- `skills/ponytail-audit/SKILL.md`: quality audit of the whole repo
-- `skills/ponytail-debt/SKILL.md`: harvest `shortcut:` comments into a tracked ledger
-- `skills/ponytail-gain/SKILL.md`: measured-impact scoreboard from the benchmark
-- `skills/ponytail-help/SKILL.md`: quick reference
-- `AGENTS.md`: compact always-on instruction set for agents without skill support
+- `skills/ponytail-ca/SKILL.md`: senior Canadian CPA & bookkeeper mode (`lite` / `full` / `ultra` / `off`)
+- `skills/ponytail-ca-review/SKILL.md`: quality & CRA review of an entry, return, payroll run, spreadsheet, or script
+- `skills/ponytail-ca-audit/SKILL.md`: full-books & CRA audit-readiness scan of a client folder or trial balance
+- `skills/ponytail-ca-open/SKILL.md`: harvest `VERIFY:`, `ADJUST:`, `MISSING:`, `CRA:`, and `shortcut:` open items
+- `skills/ponytail-ca-rates/SKILL.md`: 2026 Canadian tax, sales tax, payroll, limits, and CRA deadlines reference card
+- `skills/ponytail-ca-help/SKILL.md`: quick command & config reference
+- `AGENTS.md`: compact always-on instruction set
+- `COPY-PASTE-PROMPT.md`: zero-terminal standalone prompt for browser/desktop AI apps
