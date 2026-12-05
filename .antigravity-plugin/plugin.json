@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ponytail-accounting",
+  "version": "1.0.0",
+  "description": "Experimental, 100% AI-generated Canadian accounting & bookkeeping mode (educational purposes only, AS IS, no warranty). Official CRA, Revenu Québec, and provincial sources only.",
+  "author": {
+    "name": "LukeNolet",
+    "url": "https://github.com/LukeNolet"
+  },
+  "homepage": "https://github.com/LukeNolet/ponytail-accounting",
+  "repository": "https://github.com/LukeNolet/ponytail-accounting",
+  "license": "MIT",
+  "logo": "assets/logo-dark.png",
+  "keywords": [
+    "canadian-accounting",
+    "cra",
+    "gst-hst",
+    "revenu-quebec",
+    "bookkeeping",
+    "cpa"
+  ],
+  "starterPrompts": [
+    "Review this GST/HST return and trial balance for CRA risks.",
+    "Show 2026 Canadian sales tax, payroll ceilings, and CRA deadlines.",
+    "Post a balanced Canadian journal entry for this invoice and meal receipt."
+  ]
+}

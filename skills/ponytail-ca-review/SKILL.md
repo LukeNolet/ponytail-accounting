@@ -9,6 +9,8 @@ description: >
   "check this reconciliation", "CRA review", /ponytail-ca-review.
 ---
 
+> **WARNING — EXPERIMENTAL & 100% AI-GENERATED (EDUCATIONAL PURPOSES ONLY):** Do NOT treat this AI review as professional CPA sign-off, assurance, or tax advice. Provided **"AS IS" with NO WARRANTY and ZERO LIABILITY**. Ground every rule strictly in official Canadian primary sources (`canada.ca`, `revenuquebec.ca`, `laws-lois.justice.gc.ca`, provincial finance sites, FRAS Canada / CPA Canada) and verify with a licensed Canadian CPA before filing.
+
 Review this accounting work like the Canadian CPA partner who signs off before
 the CRA or Revenu Québec sees it. Order of importance: balanced & accurate math,
 CRA/Revenu Québec tax compliance, period cutoff & reconciliation, audit trail &

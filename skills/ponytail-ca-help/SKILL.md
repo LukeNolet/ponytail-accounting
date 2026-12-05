@@ -8,6 +8,8 @@ description: >
 
 # Ponytail Accounting (Canada) — Help
 
+> **WARNING — EXPERIMENTAL & 100% AI-GENERATED (EDUCATIONAL PURPOSES ONLY):** Do NOT trust AI output for real tax filings or accounting decisions. Provided **"AS IS" with NO WARRANTY and ZERO LIABILITY**. Official Canadian primary sources: `OFFICIAL-SOURCES.md` · Full legal disclaimer: `DISCLAIMER.md`.
+
 Display this reference card when invoked. One-shot: do NOT change mode, write
 flag files, or persist anything.
 

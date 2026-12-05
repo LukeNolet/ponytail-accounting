@@ -168,8 +168,50 @@ if (!compactMatch) {
   fail(`COPY-PASTE-PROMPT.md compact block is ${compactMatch[1].length} chars (must be <= 1500 for ChatGPT Free)`);
 }
 
+// 8. Verify DISCLAIMER.md exists and every URL in OFFICIAL-SOURCES.md is strictly
+// an official Canadian government, statutory, or Canadian accounting standard-setter domain.
+const disclaimerPath = path.join(ROOT, 'DISCLAIMER.md');
+const officialPath = path.join(ROOT, 'OFFICIAL-SOURCES.md');
+if (!fs.existsSync(disclaimerPath)) {
+  fail('Missing DISCLAIMER.md');
+}
+if (!fs.existsSync(officialPath)) {
+  fail('Missing OFFICIAL-SOURCES.md');
+} else {
+  const ALLOWED_HOSTS = new Set([
+    'www.canada.ca',
+    'canada.ca',
+    'laws-lois.justice.gc.ca',
+    'www.revenuquebec.ca',
+    'revenuquebec.ca',
+    'www2.gov.bc.ca',
+    'sets.saskatchewan.ca',
+    'web2.gov.mb.ca',
+    'www.frascanada.ca',
+    'frascanada.ca',
+    'www.cpacanada.ca',
+    'cpacanada.ca',
+  ]);
+  const officialText = fs.readFileSync(officialPath, 'utf8');
+  const urls = officialText.match(/https?:\/\/[^\s)>\]]+/g) || [];
+  if (urls.length < 15) {
+    fail(`OFFICIAL-SOURCES.md has too few official URLs (${urls.length})`);
+  }
+  for (const rawUrl of urls) {
+    const cleanUrl = rawUrl.replace(/[.,;]+$/, '');
+    try {
+      const host = new URL(cleanUrl).hostname.toLowerCase();
+      if (!ALLOWED_HOSTS.has(host)) {
+        fail(`OFFICIAL-SOURCES.md contains non-official domain "${host}" (${cleanUrl})`);
+      }
+    } catch (e) {
+      fail(`OFFICIAL-SOURCES.md contains invalid URL: ${cleanUrl}`);
+    }
+  }
+}
+
 if (errors > 0) {
   process.exit(1);
 }
 
-console.log(`Repository audit passed across ${files.length} files (JSON, JS syntax & exports, shell, PS1, Python, Markdown links/anchors, compact prompt ${compactMatch[1].length}/1500 chars).`);
+console.log(`Repository audit passed across ${files.length} files (JSON, JS syntax & exports, shell, PS1, Python, Markdown links/anchors, official-sources domain guard, compact prompt ${compactMatch[1].length}/1500 chars).`);

@@ -5,6 +5,8 @@ homepage: https://github.com/LukeNolet/ponytail-accounting
 license: MIT
 ---
 
+> **WARNING — EXPERIMENTAL & 100% AI-GENERATED (EDUCATIONAL PURPOSES ONLY):** This is NOT a statutory audit, review engagement (CSRE 2400), compilation (CSRS 4200), or tax advice. Do NOT trust it for real filings. Provided **"AS IS" with NO WARRANTY and ZERO LIABILITY**. Ground every finding strictly in official Canadian primary sources (`canada.ca`, `revenuquebec.ca`, `laws-lois.justice.gc.ca`, provincial finance sites, FRAS Canada / CPA Canada) and verify with a licensed Canadian CPA.
+
 Audit these books or this accounting workspace like a senior Canadian CPA who
 just inherited the file before a CRA review and year-end close. Order of
 importance: balanced & reconciled numbers, CRA / Revenu Québec compliance &

@@ -1,5 +1,9 @@
 # Idiot-Proof Install Guide — Ponytail Accounting (Canada)
 
+> [!CAUTION]
+> **EXPERIMENTAL & 100% AI-GENERATED — DO NOT TRUST IT.**
+> This project is provided **for educational purposes only**, **"AS IS"**, with **NO WARRANTY OF ANY KIND**. The author holds **ZERO responsibility and ZERO liability** for what it does or for any tax, accounting, payroll, or financial errors. Verify everything against **[official Canadian government sources](OFFICIAL-SOURCES.md)** and a licensed Canadian CPA. Read **[DISCLAIMER.md](DISCLAIMER.md)** before installing.
+
 **No coding experience required.** Find the AI app you use below and follow the numbered clicks.
 
 > **Safety note:** This repo is 100% plain-text prompts and readable scripts — zero `.exe`, `.dll`, or binary installers. You can read every line before running anything.
@@ -181,11 +185,14 @@ Qwen Code:
 qwen extensions install LukeNolet/ponytail-accounting:ponytail-accounting
 ```
 
-### Antigravity CLI & IDE
+### Antigravity CLI, App & IDE
 ```bash
-agy plugin install https://github.com/LukeNolet/ponytail-accounting
+agy plugin validate --strict /path/to/ponytail-accounting
+agy plugin install /path/to/ponytail-accounting
 ```
-For always-on workspace rules in Antigravity IDE, copy [`AGENTS.md`](AGENTS.md) into your workspace root (or [`.agents/rules/ponytail-ca.md`](.agents/rules/ponytail-ca.md) into `.agents/rules/`).
+*(Or from GitHub: `agy plugin install https://github.com/LukeNolet/ponytail-accounting`.)*
+
+This repo includes a native **`.antigravity-plugin/plugin.json`** manifest (with semver `version`, `repository`, `logo`, and `starterPrompts`) plus **`rules/AGENTS.md`** (automatically loaded as an always-on rule whenever the plugin is enabled in Antigravity's Plugin Manager — no manual file copy required). For standalone workspace rules without the plugin manager, copy [`AGENTS.md`](AGENTS.md) or [`.agents/rules/ponytail-ca.md`](.agents/rules/ponytail-ca.md).
 
 ### OpenCode & Kilo Code
 From a local checkout, add to `opencode.json`:
@@ -287,7 +294,50 @@ Check these four boxes:
 
 ---
 
-## Part 7: Clean Uninstall
+## Part 7: Updating & Explicit Opt-In Auto-Update
+
+**Nothing ever auto-updates in the background unless you explicitly ask for it.** Use `update.ps1` (Windows PowerShell 5.1 & PowerShell 7+) or `update.sh` (macOS / Linux / Git Bash) manually or from your own scripts, CI, or hooks:
+
+- **Antigravity Plugin Manager integration:** Automatically detects `agy` CLI — runs `agy plugin update ponytail-accounting` if supported by your `agy` version, or validates and refreshes via `agy plugin install` so Antigravity manages skills and `rules/AGENTS.md`.
+- **Script-friendly exit codes & JSON:** `--check` / `-CheckOnly` exits `0` (up to date), `10` (update available), or `1` (error). Add `--json` / `-Json` for machine-readable output and `--quiet` / `-Quiet` for silent callers.
+
+**Windows PowerShell (5.1 & 7+):**
+```powershell
+# Check only (exit 0 = up-to-date, 10 = update available)
+.\update.ps1 -CheckOnly -Json
+
+# Run update now (callable from other scripts with -Auto -Quiet)
+.\update.ps1 -Auto
+
+# Target Antigravity's plugin manager specifically
+.\update.ps1 -Target antigravity -Auto
+
+# EXPLICIT OPT-IN ONLY: install/check/remove a Windows Scheduled Task
+.\update.ps1 -InstallAutoUpdate -Schedule Weekly -Time 09:00
+.\update.ps1 -AutoUpdateStatus
+.\update.ps1 -UninstallAutoUpdate
+```
+
+**macOS / Linux / Git Bash:**
+```bash
+# Check only (exit 0 = up-to-date, 10 = update available)
+bash ./update.sh --check --json
+
+# Run update now (callable from other scripts with --auto --quiet)
+bash ./update.sh --auto
+
+# Target Antigravity's plugin manager specifically
+bash ./update.sh --target antigravity --auto
+
+# EXPLICIT OPT-IN ONLY: install/check/remove a user cron entry
+bash ./update.sh --install-auto-update --schedule weekly --time 09:00
+bash ./update.sh --auto-update-status
+bash ./update.sh --uninstall-auto-update
+```
+
+---
+
+## Part 8: Clean Uninstall
 
 Uninstalling `ponytail-accounting` **never** touches original `DietrichGebert/ponytail` files or unrelated hooks.
 

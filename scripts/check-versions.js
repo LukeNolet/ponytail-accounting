@@ -8,6 +8,7 @@ const root = path.join(__dirname, '..');
 const PINNED_SEMVER = /^\d+\.\d+\.\d+$/;
 
 const VERSION_FILES = [
+  '.antigravity-plugin/plugin.json',
   '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
   '.devin-plugin/plugin.json',

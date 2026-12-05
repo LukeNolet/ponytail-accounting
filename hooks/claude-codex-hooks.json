@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-activate.js'))\"",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT||''; if(r) require(require('path').join(r.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-activate.js'))\"",
             "timeout": 15,
             "statusMessage": "Loading Canadian accounting mode..."
           }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-subagent.js'))\"",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT||''; if(r) require(require('path').join(r.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-subagent.js'))\"",
             "timeout": 15,
             "statusMessage": "Loading Canadian accounting mode..."
           }
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-mode-tracker.js'))\"",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT||''; if(r) require(require('path').join(r.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-ca-mode-tracker.js'))\"",
             "timeout": 15,
             "statusMessage": "Tracking Canadian accounting mode..."
           }

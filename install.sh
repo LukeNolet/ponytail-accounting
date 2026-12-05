@@ -82,9 +82,21 @@ ask() {
 
 normalize_province() {
   local raw
-  raw="$(printf "%s" "$1" | tr '[:lower:]' '[:upper:]' | tr -d '[:space:]')"
+  raw="$(printf "%s" "$1" | tr '[:upper:]' '[:lower:]' | tr -s '[:space:]' ' ' | sed 's/^ //;s/ $//')"
   case "$raw" in
-    AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT) printf "%s" "$raw" ;;
+    ab|alberta) printf "AB" ;;
+    bc|"british columbia") printf "BC" ;;
+    mb|manitoba) printf "MB" ;;
+    nb|"new brunswick") printf "NB" ;;
+    nl|newfoundland|"newfoundland and labrador") printf "NL" ;;
+    ns|"nova scotia") printf "NS" ;;
+    nt|nwt|"northwest territories") printf "NT" ;;
+    nu|nunavut) printf "NU" ;;
+    on|ontario) printf "ON" ;;
+    pe|pei|"prince edward island") printf "PE" ;;
+    qc|quebec|"québec"|"quÉbec") printf "QC" ;;
+    sk|saskatchewan) printf "SK" ;;
+    yt|yukon) printf "YT" ;;
     "") printf "" ;;
     *) printf "INVALID" ;;
   esac
@@ -92,9 +104,9 @@ normalize_province() {
 
 normalize_entity() {
   local raw
-  raw="$(printf "%s" "$1" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')"
+  raw="$(printf "%s" "$1" | tr '[:upper:]' '[:lower:]' | tr -s '[:space:]' ' ' | sed 's/^ //;s/ $//' | tr ' ' '-')"
   case "$raw" in
-    sole-prop|soleprop|sole|self-employed|t2125) printf "sole-prop" ;;
+    sole-prop|soleprop|sole|sole-proprietorship|self-employed|t2125) printf "sole-prop" ;;
     ccpc|corp|corporation|inc|t2) printf "ccpc" ;;
     partnership|t5013) printf "partnership" ;;
     npo|charity|asnpo|non-profit|nonprofit) printf "npo" ;;
@@ -108,14 +120,33 @@ save_config() {
   local ent="$2"
   mkdir -p "$CONFIG_DIR"
   local cfg="$CONFIG_DIR/config.json"
-  local lines='  "defaultMode": "full"'
-  if [ -n "$prov" ]; then
-    lines="${lines},\n  \"province\": \"${prov}\""
+  # Do not clobber an existing config.json when the user skipped both optional settings
+  if [ -f "$cfg" ] && [ -z "$prov" ] && [ -z "$ent" ]; then
+    echo "Kept existing settings in: $cfg"
+    return 0
   fi
-  if [ -n "$ent" ]; then
-    lines="${lines},\n  \"entity\": \"${ent}\""
+  if command -v node >/dev/null 2>&1; then
+    PONYTAIL_CFG_PATH="$cfg" PONYTAIL_CFG_PROV="$prov" PONYTAIL_CFG_ENT="$ent" node -e '
+      const fs = require("fs");
+      const p = process.env.PONYTAIL_CFG_PATH;
+      let obj = {};
+      try { obj = JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "")); } catch (_) {}
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) obj = {};
+      if (!obj.defaultMode) obj.defaultMode = "full";
+      if (process.env.PONYTAIL_CFG_PROV) obj.province = process.env.PONYTAIL_CFG_PROV;
+      if (process.env.PONYTAIL_CFG_ENT) obj.entity = process.env.PONYTAIL_CFG_ENT;
+      fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n", "utf8");
+    '
+  else
+    local lines='  "defaultMode": "full"'
+    if [ -n "$prov" ]; then
+      lines="${lines},\n  \"province\": \"${prov}\""
+    fi
+    if [ -n "$ent" ]; then
+      lines="${lines},\n  \"entity\": \"${ent}\""
+    fi
+    printf "{\n%b\n}\n" "$lines" > "$cfg"
   fi
-  printf "{\n%b\n}\n" "$lines" > "$cfg"
   echo "Saved settings to: $cfg"
 }
 
@@ -163,26 +194,22 @@ extract_prompt() {
 
 copy_to_clipboard() {
   local text="$1"
-  if command -v pbcopy >/dev/null 2>&1; then
-    printf "%s" "$text" | pbcopy
+  if command -v pbcopy >/dev/null 2>&1 && printf "%s" "$text" | pbcopy 2>/dev/null; then
     echo "Copied the Canadian accounting prompt straight to your macOS clipboard!"
     return 0
-  elif command -v xclip >/dev/null 2>&1; then
-    printf "%s" "$text" | xclip -selection clipboard
+  elif command -v xclip >/dev/null 2>&1 && printf "%s" "$text" | xclip -selection clipboard 2>/dev/null; then
     echo "Copied the Canadian accounting prompt to your clipboard (xclip)!"
     return 0
-  elif command -v xsel >/dev/null 2>&1; then
-    printf "%s" "$text" | xsel --clipboard --input
+  elif command -v xsel >/dev/null 2>&1 && printf "%s" "$text" | xsel --clipboard --input 2>/dev/null; then
     echo "Copied the Canadian accounting prompt to your clipboard (xsel)!"
     return 0
-  elif command -v wl-copy >/dev/null 2>&1; then
-    printf "%s" "$text" | wl-copy
+  elif command -v wl-copy >/dev/null 2>&1 && printf "%s" "$text" | wl-copy 2>/dev/null; then
     echo "Copied the Canadian accounting prompt to your clipboard (wl-copy)!"
     return 0
   else
     local out="$HOME/ponytail-accounting-prompt.txt"
     printf "%s" "$text" > "$out"
-    echo "No clipboard tool found, so we saved the ready-to-paste prompt to:"
+    echo "No active clipboard found, so we saved the ready-to-paste prompt to:"
     echo "  $out"
     return 0
   fi
@@ -192,7 +219,9 @@ if [ "$NON_INTERACTIVE" -eq 0 ] && [ -z "$TARGET" ]; then
   echo ""
   echo "============================================================"
   echo "  Ponytail Accounting (Canada) — Easy Installer"
-  echo "  CRA & Revenu Quebec ready | Zero US tax bleed"
+  echo "  WARNING: EXPERIMENTAL & 100% AI-GENERATED."
+  echo "  EDUCATIONAL PURPOSES ONLY — AS IS, NO WARRANTY, NO LIABILITY."
+  echo "  DO NOT TRUST FOR REAL TAX FILINGS. See DISCLAIMER.md."
   echo "============================================================"
   echo ""
   echo "Pick how you want to use it (just type a number and press Enter):"
@@ -206,7 +235,7 @@ if [ "$NON_INTERACTIVE" -eq 0 ] && [ -z "$TARGET" ]; then
   echo "  6) GitHub Copilot (~/.copilot/copilot-instructions.md + skills)"
   echo "  7) Gemini CLI (~/.gemini/skills/)"
   echo "  8) Antigravity CLI / IDE (~/.agents/skills/ + ~/.agents/rules/)"
-  echo "  9) Windsurf / Cline / Kiro (global rules)"
+  echo "  9) Cline / Kiro (global rules; use --target windsurf for Windsurf folders)"
   echo " 10) Save default Province & Business Type settings only"
   echo "  0) Exit"
   echo ""
@@ -317,8 +346,19 @@ case "$TARGET" in
     echo "  gemini extensions install https://github.com/${REPO_SLUG}"
     ;;
   antigravity)
-    backup_and_copy "$SRC_DIR/.agents/rules/ponytail-ca.md" "$HOME/.agents/rules/ponytail-ca.md"
-    copy_skills_to "$HOME/.agents/skills"
+    if command -v agy >/dev/null 2>&1; then
+      if agy plugin install "$SRC_DIR"; then
+        echo "Installed Ponytail Accounting (Canada) via Antigravity plugin manager (agy plugin install)."
+      else
+        echo "agy plugin install did not succeed; falling back to ~/.agents/rules and ~/.agents/skills."
+        backup_and_copy "$SRC_DIR/.agents/rules/ponytail-ca.md" "$HOME/.agents/rules/ponytail-ca.md"
+        copy_skills_to "$HOME/.agents/skills"
+      fi
+    else
+      backup_and_copy "$SRC_DIR/.agents/rules/ponytail-ca.md" "$HOME/.agents/rules/ponytail-ca.md"
+      copy_skills_to "$HOME/.agents/skills"
+      echo "Tip: When Antigravity CLI (agy) is installed, run: agy plugin install \"$SRC_DIR\""
+    fi
     save_config "$PROVINCE" "$ENTITY"
     ;;
   windsurf)

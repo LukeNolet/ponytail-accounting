@@ -34,6 +34,10 @@
   "files": [
     "AGENTS.md",
     "COPY-PASTE-PROMPT.md",
+    "DISCLAIMER.md",
+    "OFFICIAL-SOURCES.md",
+    ".antigravity-plugin/",
+    "rules/",
     "hooks/",
     "skills/",
     "commands/",
@@ -47,6 +51,8 @@
     "install.ps1",
     "install-windows.bat",
     "install-mac.command",
+    "update.sh",
+    "update.ps1",
     "LICENSE"
   ],
   "scripts": {

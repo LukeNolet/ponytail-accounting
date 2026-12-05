@@ -7,7 +7,10 @@ if (-not (Test-Path $Flag)) {
 
 $Mode = ""
 try {
-    $Mode = (Get-Content $Flag -ErrorAction Stop | Select-Object -First 1).Trim()
+    $RawLine = Get-Content $Flag -ErrorAction Stop | Select-Object -First 1
+    if ($null -ne $RawLine) {
+        $Mode = ([string]$RawLine).Trim()
+    }
 } catch {
     exit 0
 }

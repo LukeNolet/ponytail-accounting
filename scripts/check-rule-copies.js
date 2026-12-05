@@ -24,6 +24,7 @@ const copies = [
   ['.windsurf/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
   ['.clinerules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
   ['.agents/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
+  ['rules/AGENTS.md', text => text.trim(), `${canonical}\n`],
   ['.qoder/rules/ponytail-ca.md', text => text.trim(), `${canonical}\n`],
   ['.github/copilot-instructions.md', text => text.trim(), `${canonical}\n`],
   [
@@ -56,6 +57,11 @@ for (const [relPath, normalize] of copies) {
 // Assert load-bearing Canadian accounting invariants survive verbatim in
 // SKILL.md, AGENTS.md, and COPY-PASTE-PROMPT.md.
 const INVARIANTS = [
+  'EXPERIMENTAL',
+  '100% AI-GENERATED',
+  'EDUCATIONAL PURPOSES ONLY',
+  'NO WARRANTY',
+  'canada.ca',
   'place of supply',
   '14%',
   'Revenu Québec',

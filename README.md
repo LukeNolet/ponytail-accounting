@@ -1,40 +1,49 @@
 <p align="center">
-  <img src="assets/logo.png" width="220" alt="Ponytail Accounting (Canada)">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo.png" width="220" alt="Ponytail Accounting (Canada) — neckbeard accountant tribute to DietrichGebert/ponytail">
+  </picture>
 </p>
 
 <h1 align="center">Ponytail Accounting (Canada)</h1>
 
 <p align="center">
-  <em>Calm senior Canadian CPA discipline for your AI. Balanced to the cent. CRA-ready. Zero US tax bleed.</em>
+  <em>Calm senior Canadian CPA discipline for your AI. Balanced to the cent. Official Canadian primary sources only. Zero US tax bleed.</em>
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/status-EXPERIMENTAL%20%7C%20100%25%20AI--GENERATED-DC2626?style=flat-square" alt="Experimental and 100% AI-generated">
   <img src="https://img.shields.io/badge/jurisdiction-All%2013%20CA%20Provinces%20%26%20Territories-B91C1C?style=flat-square" alt="All 13 Canadian Provinces and Territories">
-  <img src="https://img.shields.io/badge/tax%20year-2026%20CRA%20%26%20Revenu%20Qu%C3%A9bec-111111?style=flat-square" alt="2026 CRA and Revenu Quebec">
-  <img src="https://img.shields.io/badge/works%20with-Claude%2C%20ChatGPT%2C%20Cursor%2C%20Codex%20%2B%2015%20more-111111?style=flat-square" alt="Works with Claude, ChatGPT, Cursor, Codex and more">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/sources-Official%20CRA%20%26%20Provincial%20Gov%20Docs-111111?style=flat-square" alt="Official CRA and Provincial Government Docs">
+  <img src="https://img.shields.io/badge/license-MIT%20(AS%20IS%20%2F%20NO%20WARRANTY)-111111?style=flat-square" alt="MIT License AS IS No Warranty">
 </p>
+
+> [!CAUTION]
+> **EXPERIMENTAL & 100% AI-GENERATED — DO NOT TRUST THIS FOR REAL TAX OR ACCOUNTING WORK.**
+> This entire repository (prompts, rules, reference tables, scripts, and docs) is **completely AI-generated**, **experimental**, and provided **FOR EDUCATIONAL PURPOSES ONLY**, **"AS IS"**, with **NO WARRANTY OF ANY KIND**.
+> It is **NOT** accounting, tax, or legal advice, and is **NOT** affiliated with or endorsed by the CRA, Revenu Québec, or CPA Canada.
+> **The author holds ZERO responsibility and ZERO liability for anything it does** — including tax errors, CRA/Revenu Québec penalties, interest, audits, reassessments, or any damages or claims. Always verify every rule against **[official Canadian government sources](OFFICIAL-SOURCES.md)** and consult a **licensed Canadian CPA or tax lawyer**. Read **[DISCLAIMER.md](DISCLAIMER.md)** before using.
 
 ---
 
-You know them. Long ponytail. Oval glasses. Forty CRA audits under their belt. You hand them a 14-tab spreadsheet with 200 accounts and a tangled clearing entry; they look at it, say nothing, and fix it in four balanced lines that tie to the cent.
+You know him. Long ponytail. Oval glasses. Patchy neckbeard. Green accountant visor with a tiny maple leaf. Forty CRA audits under his belt. You hand him a 14-tab spreadsheet with 200 accounts and a tangled clearing entry; he looks at it, says nothing, and fixes it in four balanced lines that tie to the cent.
 
-**Ponytail Accounting (Canada)** is a Canadian accounting fork of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). It puts that calm, no-nonsense Canadian CPA inside **Claude, ChatGPT, Gemini, Copilot, Claude Code, Codex, Cursor**, and every other major AI assistant — with its own `/ponytail-ca` namespace so it runs side-by-side with original Ponytail with zero conflicts.
+**Ponytail Accounting (Canada)** is an experimental, educational Canadian accounting fork of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). Every statutory rate, threshold, and rule is grounded strictly in **[official Canadian government and accounting standard-setter primary sources](OFFICIAL-SOURCES.md)** (`canada.ca`, `laws-lois.justice.gc.ca`, `revenuquebec.ca`, `gov.bc.ca`, `saskatchewan.ca`, `gov.mb.ca`, FRAS Canada / CPA Canada) — zero third-party blog filler and zero US IRS bleed. It uses its own `/ponytail-ca` namespace so it runs side-by-side with original Ponytail with zero conflicts.
 
-## What it fixes
+## What it aims to fix (Educational Demo)
 
 Out of the box, AI assistants make expensive Canadian accounting mistakes:
 - **US tax bleed:** citing IRS forms (`1099`, `W-2`, `Schedule C`, `Section 179`) instead of CRA (`T4`, `T4A`, `T2125`, `CCA`).
-- **Stale or wrong provincial tax rates:** charging 15% HST in Nova Scotia (it dropped to **14% on April 1, 2025**), using seller's province instead of **place of supply**, or claiming ITCs on BC/SK/MB **PST/RST** (not recoverable!).
-- **Costly CRA audit triggers:** claiming 100% ITC on meals instead of **50%**, ignoring **ITA s. 15(2)** debit Shareholder Loans, telling sole proprietors to use CRA's employee per-km mileage rate, or skipping vendor GST/HST numbers on **$100+** receipts.
+- **Stale or wrong provincial tax rates:** charging 15% HST in Nova Scotia (it dropped to **14% on April 1, 2025** per CRA GST/HST Notice 342), using seller's province instead of **place of supply**, claiming ITCs on BC/SK/MB **PST/RST** (not recoverable!), or missing **BC's 7% PST on accounting services effective October 1, 2026** (BC Notice 2026-001).
+- **Costly CRA audit triggers:** claiming 100% ITC on meals instead of **50%** (ETA s. 236 / ITA s. 67.1), ignoring **ITA s. 15(2)** debit Shareholder Loans, telling sole proprietors to use CRA's employee per-km mileage rate, or skipping vendor GST/HST numbers on **$100+** receipts (SOR/91-45).
 - **Over-complicated books:** inventing 150-account Charts of Accounts, fragile macros, and binary floating-point scripts that lose pennies.
 
-**Ponytail Accounting (Canada)** stops all of that:
-- Reads your actual numbers, province, entity type, and tax year **first**.
-- Posts the **smallest balanced entry (`Dr = Cr` to the cent)** using your existing accounts and CRA/Revenu Québec rules.
-- Covers **all 10 provinces + 3 territories** (GST/HST, PST/RST, Quebec QST/QPP/QPIP, CPP/CPP2/EI, CCPC T2, sole prop T1/T2125, ASPE/IFRS/ASNPO).
-- Keeps spreadsheet formulas & bookkeeping scripts minimal, exact-cent (`Decimal`/integer cents), and self-checked.
-- Marks unresolved items with `VERIFY:` / `ADJUST:` and ends every reply with **1–2 lines naming what was assumed/unverified and any CRA deadline or risk**.
+**Ponytail Accounting (Canada)** instructs your AI to:
+- Read your actual numbers, province, entity type, and tax year **first** — and cite official Canadian primary sources (`canada.ca`, `revenuquebec.ca`, provincial finance sites, `laws-lois.justice.gc.ca`).
+- Post the **smallest balanced entry (`Dr = Cr` to the cent)** using your existing accounts and CRA/Revenu Québec rules.
+- Cover **all 10 provinces + 3 territories** (GST/HST, PST/RST, Quebec QST/QPP/QPIP, CPP/CPP2/EI, CCPC T2, sole prop T1/T2125, ASPE/IFRS/ASNPO).
+- Keep spreadsheet formulas & bookkeeping scripts minimal, exact-cent (`Decimal`/integer cents), and self-checked.
+- Mark unresolved items with `VERIFY:` / `ADJUST:` and end every reply with **1–2 lines naming what was assumed/unverified and any CRA deadline or risk**.
 
 ---
 
@@ -200,13 +209,14 @@ Before posting an entry, building a schedule, or writing an accounting script, P
 
 ---
 
-## Safety & Disclaimer
+## Safety, Official Sources & Legal Disclaimer
 
+- **EXPERIMENTAL & 100% AI-GENERATED — DO NOT TRUST IT:** Every prompt, rule, table, example, and script in this repo is experimental and completely AI-generated, intended **for educational purposes only**. It comes **"AS IS" with NO WARRANTY OF ANY KIND**. The author holds **zero responsibility and zero liability** for any errors, CRA/Revenu Québec reassessments, penalties, interest, audits, or damages of any kind. Full terms: **[DISCLAIMER.md](DISCLAIMER.md)**.
+- **Official Canadian primary sources only:** All rates, thresholds, statutory sections, and accounting framework references are mapped to official Canadian government and standard-setter publications in **[OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md)** (`canada.ca`, `laws-lois.justice.gc.ca`, `revenuquebec.ca`, provincial ministry sites, FRAS Canada / CPA Canada). Always verify current-year law directly on those official sites and consult a licensed Canadian CPA or tax lawyer before acting or filing.
 - **Plain text & transparent scripts only:** This repository **never** ships `.exe`, `.dll`, or compiled binaries. Every skill, rule, hook, and installer is readable plain text. Only install from `LukeNolet/ponytail-accounting`.
-- **Not a substitute for a licensed CPA or tax lawyer:** Ponytail Accounting is a bookkeeping and accounting workflow assistant. Always verify current-year rates on [canada.ca](https://www.canada.ca/en/revenue-agency.html) and [revenuquebec.ca](https://www.revenuquebec.ca/), and consult a licensed Canadian CPA or tax lawyer before filing complex returns, Section 85 rollovers, cross-border structures, or assurance engagements.
 
 ## Credits & License
 
 Forked from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) and rewritten for Canadian accounting by [LukeNolet](https://github.com/LukeNolet).
 
-[MIT License](LICENSE).
+[MIT License](LICENSE) *(AS IS, WITHOUT WARRANTY OF ANY KIND)* · [Full Disclaimer](DISCLAIMER.md) · [Official Canadian Sources](OFFICIAL-SOURCES.md).

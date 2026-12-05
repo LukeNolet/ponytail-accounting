@@ -53,16 +53,30 @@ function Resolve-SourceDir {
 
 function Normalize-Province([string]$Raw) {
     if (-not $Raw) { return "" }
-    $v = $Raw.Trim().ToUpperInvariant()
-    $valid = @("AB","BC","MB","NB","NL","NS","NT","NU","ON","PE","QC","SK","YT")
-    if ($valid -contains $v) { return $v }
+    $v = ($Raw.Trim().ToLowerInvariant() -replace '\s+', ' ')
+    $map = @{
+        "ab" = "AB"; "alberta" = "AB"
+        "bc" = "BC"; "british columbia" = "BC"
+        "mb" = "MB"; "manitoba" = "MB"
+        "nb" = "NB"; "new brunswick" = "NB"
+        "nl" = "NL"; "newfoundland" = "NL"; "newfoundland and labrador" = "NL"
+        "ns" = "NS"; "nova scotia" = "NS"
+        "nt" = "NT"; "nwt" = "NT"; "northwest territories" = "NT"
+        "nu" = "NU"; "nunavut" = "NU"
+        "on" = "ON"; "ontario" = "ON"
+        "pe" = "PE"; "pei" = "PE"; "prince edward island" = "PE"
+        "qc" = "QC"; "quebec" = "QC"; "québec" = "QC"
+        "sk" = "SK"; "saskatchewan" = "SK"
+        "yt" = "YT"; "yukon" = "YT"
+    }
+    if ($map.ContainsKey($v)) { return $map[$v] }
     return "INVALID"
 }
 
 function Normalize-Entity([string]$Raw) {
     if (-not $Raw) { return "" }
     switch ($Raw.Trim().ToLowerInvariant().Replace(" ", "-")) {
-        { $_ -in @("sole-prop","soleprop","sole","self-employed","t2125") } { return "sole-prop" }
+        { $_ -in @("sole-prop","soleprop","sole","sole-proprietorship","self-employed","t2125") } { return "sole-prop" }
         { $_ -in @("ccpc","corp","corporation","inc","t2") } { return "ccpc" }
         { $_ -in @("partnership","t5013") } { return "partnership" }
         { $_ -in @("npo","charity","asnpo","non-profit","nonprofit") } { return "npo" }
@@ -73,7 +87,22 @@ function Normalize-Entity([string]$Raw) {
 function Save-Config([string]$Prov, [string]$Ent) {
     New-Item -ItemType Directory -Path $ConfigDir -Force | Out-Null
     $cfgPath = Join-Path $ConfigDir "config.json"
-    $obj = [ordered]@{ defaultMode = "full" }
+    if ((Test-Path $cfgPath) -and -not $Prov -and -not $Ent) {
+        Write-Host "Kept existing settings in: $cfgPath" -ForegroundColor Green
+        return
+    }
+    $obj = [ordered]@{}
+    if (Test-Path $cfgPath) {
+        try {
+            $existing = Get-Content -Path $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+            foreach ($prop in $existing.PSObject.Properties) {
+                $obj[$prop.Name] = $prop.Value
+            }
+        } catch {
+            $obj = [ordered]@{}
+        }
+    }
+    if (-not $obj.Contains("defaultMode")) { $obj["defaultMode"] = "full" }
     if ($Prov) { $obj["province"] = $Prov }
     if ($Ent) { $obj["entity"] = $Ent }
     $json = ($obj | ConvertTo-Json -Depth 3) + "`n"
@@ -131,10 +160,12 @@ $SrcDir = Resolve-SourceDir
 
 if (-not $NonInteractive -and -not $Target) {
     Write-Host ""
-    Write-Host "============================================================" -ForegroundColor Cyan
+    Write-Host "============================================================" -ForegroundColor Yellow
     Write-Host "  Ponytail Accounting (Canada) — Easy Installer" -ForegroundColor Cyan
-    Write-Host "  CRA & Revenu Quebec ready | Zero US tax bleed" -ForegroundColor Cyan
-    Write-Host "============================================================" -ForegroundColor Cyan
+    Write-Host "  WARNING: EXPERIMENTAL & 100% AI-GENERATED." -ForegroundColor Red
+    Write-Host "  EDUCATIONAL PURPOSES ONLY — AS IS, NO WARRANTY, NO LIABILITY." -ForegroundColor Yellow
+    Write-Host "  DO NOT TRUST FOR REAL TAX FILINGS. See DISCLAIMER.md." -ForegroundColor Yellow
+    Write-Host "============================================================" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "Pick how you want to use it (type a number and press Enter):"
     Write-Host ""
@@ -260,8 +291,20 @@ switch ($Target.ToLowerInvariant()) {
         Write-Host "  gemini extensions install https://github.com/$RepoSlug"
     }
     "antigravity" {
-        Backup-AndCopy (Join-Path $SrcDir ".agents\rules\ponytail-ca.md") (Join-Path $HOME ".agents\rules\ponytail-ca.md")
-        Copy-SkillsTo $SrcDir (Join-Path $HOME ".agents\skills")
+        if (Get-Command agy -ErrorAction SilentlyContinue) {
+            & agy plugin install $SrcDir
+            if ($LASTEXITCODE -eq 0) {
+                Write-Host "Installed Ponytail Accounting (Canada) via Antigravity plugin manager (agy plugin install)." -ForegroundColor Green
+            } else {
+                Write-Host "agy plugin install did not succeed; falling back to %USERPROFILE%\.agents\rules and skills." -ForegroundColor Yellow
+                Backup-AndCopy (Join-Path $SrcDir ".agents\rules\ponytail-ca.md") (Join-Path $HOME ".agents\rules\ponytail-ca.md")
+                Copy-SkillsTo $SrcDir (Join-Path $HOME ".agents\skills")
+            }
+        } else {
+            Backup-AndCopy (Join-Path $SrcDir ".agents\rules\ponytail-ca.md") (Join-Path $HOME ".agents\rules\ponytail-ca.md")
+            Copy-SkillsTo $SrcDir (Join-Path $HOME ".agents\skills")
+            Write-Host "Tip: When Antigravity CLI (agy) is installed, run: agy plugin install `"$SrcDir`"" -ForegroundColor Cyan
+        }
         Save-Config $Province $Entity
     }
     "other-rules" {

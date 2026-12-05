@@ -103,6 +103,11 @@ test('Mode tracker switches levels, sets province/entity, and deactivates cleanl
     assert.equal(cfg.province, 'QC');
     assert.equal(cfg.entity, 'sole-prop');
 
+    // Invalid default mode gives clear usage feedback instead of silent no-op
+    const badDefRes = runHook(TRACKER, JSON.stringify({ prompt: '/ponytail-ca default bogus' }), env);
+    assert.equal(badDefRes.status, 0);
+    assert.match(badDefRes.stdout, /unknown default mode "bogus"/);
+
     // Ordinary question containing "normal mode" must NOT disable Canadian accounting mode
     const safeRes = runHook(TRACKER, JSON.stringify({ prompt: 'Compare normal mode vs quick method for GST' }), env);
     assert.equal(safeRes.stdout, '');

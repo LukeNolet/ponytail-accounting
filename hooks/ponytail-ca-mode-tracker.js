@@ -63,6 +63,9 @@ function finish() {
             writeDefaultMode(dmode);
             notice = 'PONYTAIL-CA DEFAULT SET — new sessions start in ' + dmode + '.';
             if (!isQoder) writeHookOutput('UserPromptSubmit', dmode, notice);
+          } else {
+            notice = 'PONYTAIL-CA: unknown default mode "' + dmode + '". Use off, lite, full, or ultra.';
+            if (!isQoder) writeHookOutput('UserPromptSubmit', readMode() || 'off', notice);
           }
           if (!isQoder) return;
         } else if (arg === 'province') {

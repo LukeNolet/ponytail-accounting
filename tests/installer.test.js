@@ -69,11 +69,11 @@ test('install.sh non-interactive installs cleanly and uninstall.js cleans only p
       CLAUDE_CONFIG_DIR: claudeDir,
     };
 
-    // Test project install via install.sh
+    // Test project install via install.sh using full province name ("Nova Scotia")
     execFileSync('bash', [
       path.join(ROOT, 'install.sh'),
       '--target', 'project',
-      '--province', 'NS',
+      '--province', 'Nova Scotia',
       '--entity', 'sole-prop',
       '--project-dir', proj,
       '--non-interactive',
@@ -82,19 +82,20 @@ test('install.sh non-interactive installs cleanly and uninstall.js cleans only p
     assert.equal(fs.existsSync(path.join(proj, 'AGENTS.md')), true);
     assert.equal(fs.existsSync(path.join(proj, '.agents', 'skills', 'ponytail-ca', 'SKILL.md')), true);
     assert.equal(fs.existsSync(path.join(proj, '.agents', 'skills', 'ponytail-ca-rates', 'SKILL.md')), true);
-    const cfg = JSON.parse(fs.readFileSync(path.join(tmp, '.config', 'ponytail-accounting', 'config.json'), 'utf8'));
+    let cfg = JSON.parse(fs.readFileSync(path.join(tmp, '.config', 'ponytail-accounting', 'config.json'), 'utf8'));
     assert.equal(cfg.province, 'NS');
     assert.equal(cfg.entity, 'sole-prop');
 
-    // Test claude skills install via install.sh
+    // Re-running install.sh without --province/--entity must preserve existing config.json
     execFileSync('bash', [
       path.join(ROOT, 'install.sh'),
       '--target', 'claude',
-      '--province', 'ON',
-      '--entity', 'ccpc',
       '--non-interactive',
     ], { env, encoding: 'utf8' });
     assert.equal(fs.existsSync(path.join(claudeDir, 'skills', 'ponytail-ca', 'SKILL.md')), true);
+    cfg = JSON.parse(fs.readFileSync(path.join(tmp, '.config', 'ponytail-accounting', 'config.json'), 'utf8'));
+    assert.equal(cfg.province, 'NS');
+    assert.equal(cfg.entity, 'sole-prop');
 
     // Test uninstall.js: cleans ponytail-accounting state while preserving original ponytail!
     execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'uninstall.js')], { env, encoding: 'utf8' });

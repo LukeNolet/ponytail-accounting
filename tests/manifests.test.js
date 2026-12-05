@@ -83,6 +83,31 @@ test('All plugin manifests declare ponytail-accounting and reference existing pa
   assert.equal(rootPlugin.name, 'ponytail-accounting');
 });
 
+test('Light, dark, and Codex PNG logo assets exist and are valid PNG files', () => {
+  const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const rel of ['assets/logo.png', 'assets/logo-dark.png', 'assets/codex-icon.png']) {
+    const abs = path.join(ROOT, rel);
+    assert.equal(fs.existsSync(abs), true, `missing ${rel}`);
+    const head = fs.readFileSync(abs).subarray(0, 8);
+    assert.deepEqual(head, PNG_SIG, `${rel} is not a valid PNG`);
+  }
+});
+
+test('DISCLAIMER.md and OFFICIAL-SOURCES.md enforce experimental/no-warranty warnings and official sources', () => {
+  const disclaimer = fs.readFileSync(path.join(ROOT, 'DISCLAIMER.md'), 'utf8');
+  assert.match(disclaimer, /EXPERIMENTAL/);
+  assert.match(disclaimer, /100% AI-GENERATED/i);
+  assert.match(disclaimer, /EDUCATIONAL PURPOSES ONLY/i);
+  assert.match(disclaimer, /NO WARRANTY/i);
+  assert.match(disclaimer, /ZERO LIABILITY/i);
+
+  const sources = fs.readFileSync(path.join(ROOT, 'OFFICIAL-SOURCES.md'), 'utf8');
+  assert.match(sources, /https:\/\/www\.canada\.ca\//);
+  assert.match(sources, /https:\/\/laws-lois\.justice\.gc\.ca\//);
+  assert.match(sources, /https:\/\/www\.revenuquebec\.ca\//);
+  assert.match(sources, /https:\/\/www2\.gov\.bc\.ca\//);
+});
+
 test('No .exe or .dll binaries exist anywhere in the repository', () => {
   function walk(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
